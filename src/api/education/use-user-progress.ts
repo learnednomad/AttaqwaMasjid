@@ -1,5 +1,7 @@
-import { createQuery, createMutation } from 'react-query-kit';
+import { createMutation, createQuery } from 'react-query-kit';
+
 import type { UserProgress } from '@/types';
+
 import { client } from '../common';
 
 type UserProgressResponse = {
@@ -21,7 +23,10 @@ type UpdateProgressParams = {
   timeSpent: number;
 };
 
-export const useUserProgress = createQuery<UserProgressResponse, { userId: string }>({
+export const useUserProgress = createQuery<
+  UserProgressResponse,
+  { userId: string }
+>({
   queryKey: ['user-progress'],
   fetcher: async ({ userId }): Promise<UserProgressResponse> => {
     const response = await client.get(`/users/${userId}/progress`);

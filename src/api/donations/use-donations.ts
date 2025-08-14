@@ -1,6 +1,8 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+
+import type { Donation, DonationCampaign } from '@/types';
+
 import { client } from '../common/client';
-import type { DonationCampaign, Donation } from '@/types';
 
 interface CampaignsResponse {
   campaigns: DonationCampaign[];
@@ -33,8 +35,12 @@ interface CreateDonationParams {
 }
 
 // Fetch campaigns
-const fetchCampaigns = async (filters?: CampaignFilters): Promise<CampaignsResponse> => {
-  const { data } = await client.get('/donations/campaigns', { params: filters });
+const fetchCampaigns = async (
+  filters?: CampaignFilters
+): Promise<CampaignsResponse> => {
+  const { data } = await client.get('/donations/campaigns', {
+    params: filters,
+  });
   return {
     campaigns: data.data.campaigns,
     total: data.data.total,
@@ -50,7 +56,9 @@ const fetchCampaign = async (id: string): Promise<DonationCampaign> => {
 };
 
 // Create donation
-const createDonation = async (donation: CreateDonationParams): Promise<Donation> => {
+const createDonation = async (
+  donation: CreateDonationParams
+): Promise<Donation> => {
   const { data } = await client.post('/donations', donation);
   return data.data; // API returns { data: {actual_data}, success: true }
 };
@@ -67,13 +75,18 @@ const fetchUserDonations = async (): Promise<DonationsResponse> => {
 };
 
 // Create campaign (admin only)
-const createCampaign = async (campaign: Omit<DonationCampaign, 'id' | 'createdAt' | 'updatedAt'>): Promise<DonationCampaign> => {
+const createCampaign = async (
+  campaign: Omit<DonationCampaign, 'id' | 'createdAt' | 'updatedAt'>
+): Promise<DonationCampaign> => {
   const { data } = await client.post('/donations/campaigns', campaign);
   return data.data; // API returns { data: {actual_data}, success: true }
 };
 
 // Update campaign (admin only)
-const updateCampaign = async ({ id, ...updates }: Partial<DonationCampaign> & { id: string }): Promise<DonationCampaign> => {
+const updateCampaign = async ({
+  id,
+  ...updates
+}: Partial<DonationCampaign> & { id: string }): Promise<DonationCampaign> => {
   const { data } = await client.put(`/donations/campaigns/${id}`, updates);
   return data.data; // API returns { data: {actual_data}, success: true }
 };
@@ -92,7 +105,9 @@ interface ZakatCalculation {
   debts: number;
 }
 
-const calculateZakat = async (assets: ZakatCalculation): Promise<{ total: number; breakdown: Record<string, number> }> => {
+const calculateZakat = async (
+  assets: ZakatCalculation
+): Promise<{ total: number; breakdown: Record<string, number> }> => {
   const { data } = await client.post('/donations/calculate-zakat', assets);
   return data.data; // API returns { data: {actual_data}, success: true }
 };
@@ -116,13 +131,15 @@ export const useCampaign = (id: string) => {
 
 export const useCreateDonation = () => {
   const queryClient = useQueryClient();
-  
+
   return useMutation({
     mutationFn: createDonation,
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ['donation-campaigns'] });
       if (data.campaignId) {
-        queryClient.invalidateQueries({ queryKey: ['donation-campaign', data.campaignId] });
+        queryClient.invalidateQueries({
+          queryKey: ['donation-campaign', data.campaignId],
+        });
       }
       queryClient.invalidateQueries({ queryKey: ['user-donations'] });
     },
@@ -138,7 +155,7 @@ export const useUserDonations = () => {
 
 export const useCreateCampaign = () => {
   const queryClient = useQueryClient();
-  
+
   return useMutation({
     mutationFn: createCampaign,
     onSuccess: () => {
@@ -149,19 +166,21 @@ export const useCreateCampaign = () => {
 
 export const useUpdateCampaign = () => {
   const queryClient = useQueryClient();
-  
+
   return useMutation({
     mutationFn: updateCampaign,
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ['donation-campaigns'] });
-      queryClient.invalidateQueries({ queryKey: ['donation-campaign', data.id] });
+      queryClient.invalidateQueries({
+        queryKey: ['donation-campaign', data.id],
+      });
     },
   });
 };
 
 export const useDeleteCampaign = () => {
   const queryClient = useQueryClient();
-  
+
   return useMutation({
     mutationFn: deleteCampaign,
     onSuccess: () => {

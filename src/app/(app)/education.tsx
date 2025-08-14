@@ -1,11 +1,25 @@
-import React, { useState, useMemo, useCallback } from 'react';
-import { View, ScrollView, Pressable, Dimensions, RefreshControl } from 'react-native';
-import { Text, FocusAwareStatusBar } from '@/components/ui';
-import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
+import React, { useCallback, useMemo, useState } from 'react';
+import {
+  Dimensions,
+  Pressable,
+  RefreshControl,
+  ScrollView,
+  View,
+} from 'react-native';
+
 import { useEducationalContent } from '@/api/education/use-educational-content';
-import { ErrorBoundary, EducationErrorFallback } from '@/components/common/ErrorBoundary';
-import { IslamicDate, KnowledgeBadge, PrayerReminder } from '@/components/islamic/IslamicElements';
+import {
+  EducationErrorFallback,
+  ErrorBoundary,
+} from '@/components/common/ErrorBoundary';
+import {
+  IslamicDate,
+  KnowledgeBadge,
+  PrayerReminder,
+} from '@/components/islamic/islamic-elements';
+import { FocusAwareStatusBar, Text } from '@/components/ui';
 import type { EducationalContent } from '@/types';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
@@ -111,34 +125,45 @@ const EducationScreenContent = React.memo(() => {
   const router = useRouter();
   const [selectedAgeTier, setSelectedAgeTier] = useState('all');
   const [refreshing, setRefreshing] = useState(false);
-  
+
   // Use real API data from working backend
-  const { data: educationData, isLoading, error, refetch } = useEducationalContent({
+  const {
+    data: educationData,
+    isLoading,
+    error,
+    refetch,
+  } = useEducationalContent({
     ageTier: selectedAgeTier !== 'all' ? selectedAgeTier : undefined,
-    limit: 20
+    limit: 20,
   });
 
   // Use real content if available, fallback to featured content for demo
-  const displayContent = educationData?.content?.length ? educationData.content : FEATURED_CONTENT;
-  
+  const displayContent = educationData?.content?.length
+    ? educationData.content
+    : FEATURED_CONTENT;
+
   // Responsive card width calculation
   const cardWidth = useMemo(() => {
     const padding = 48; // 24px on each side
     const gap = 16; // gap between cards
     const minCardWidth = 280; // minimum card width
     const maxCardWidth = 320; // maximum card width
-    
+
     // Calculate optimal width based on screen size
     const availableWidth = SCREEN_WIDTH - padding;
-    const preferredWidth = Math.min(Math.max(availableWidth * 0.85, minCardWidth), maxCardWidth);
-    
+    const preferredWidth = Math.min(
+      Math.max(availableWidth * 0.85, minCardWidth),
+      maxCardWidth
+    );
+
     return Math.floor(preferredWidth);
   }, []);
-  
+
   // Memoize filtered content to prevent unnecessary re-renders
   const filteredContent = useMemo(() => {
     return displayContent.filter(
-      (content) => selectedAgeTier === 'all' || content.ageTier === selectedAgeTier
+      (content) =>
+        selectedAgeTier === 'all' || content.ageTier === selectedAgeTier
     );
   }, [displayContent, selectedAgeTier]);
 
@@ -199,11 +224,11 @@ const EducationScreenContent = React.memo(() => {
   return (
     <>
       <FocusAwareStatusBar />
-      <ScrollView 
+      <ScrollView
         className="flex-1 bg-white"
         refreshControl={
-          <RefreshControl 
-            refreshing={refreshing} 
+          <RefreshControl
+            refreshing={refreshing}
             onRefresh={onRefresh}
             colors={['#238548']}
             tintColor="#238548"
@@ -212,10 +237,10 @@ const EducationScreenContent = React.memo(() => {
       >
         {/* Header */}
         <View className="bg-primary-500 px-6 pb-8 pt-6">
-          <View className="flex-row items-center justify-between mb-2">
+          <View className="mb-2 flex-row items-center justify-between">
             <Text className="text-lg text-white/90">Islamic Education</Text>
-            <IslamicDate 
-              gregorianDate={new Date()} 
+            <IslamicDate
+              gregorianDate={new Date()}
               showGregorian={false}
               className="items-end"
             />
@@ -226,19 +251,19 @@ const EducationScreenContent = React.memo(() => {
           <Text className="mt-2 text-sm text-white/80">
             Access authentic Islamic knowledge at your own pace
           </Text>
-          
+
           {/* Prayer Reminder */}
           <PrayerReminder
             nextPrayer="Maghrib"
             timeUntil="2h 15m"
-            className="mt-4 bg-white/10 border border-white/20"
+            className="mt-4 border border-white/20 bg-white/10"
           />
         </View>
 
         {/* Loading State */}
         {isLoading && (
-          <View className="mx-6 mb-6 p-4 bg-islamic-green-50 rounded-xl">
-            <Text className="text-center text-islamic-green-700">
+          <View className="bg-islamic-green-50 mx-6 mb-6 rounded-xl p-4">
+            <Text className="text-islamic-green-700 text-center">
               Loading Islamic educational content...
             </Text>
           </View>
@@ -246,27 +271,30 @@ const EducationScreenContent = React.memo(() => {
 
         {/* Error State */}
         {error && (
-          <View className="mx-6 mb-6 p-4 bg-orange-50 rounded-xl">
-            <View className="flex-row items-center mb-2">
-              <Ionicons name="cloud-offline-outline" size={20} color="#EA580C" />
-              <Text className="ml-2 text-orange-700 font-medium">
+          <View className="mx-6 mb-6 rounded-xl bg-orange-50 p-4">
+            <View className="mb-2 flex-row items-center">
+              <Ionicons
+                name="cloud-offline-outline"
+                size={20}
+                color="#EA580C"
+              />
+              <Text className="ml-2 font-medium text-orange-700">
                 Limited Access
               </Text>
             </View>
-            <Text className="text-center text-sm text-orange-700 mb-3">
-              {educationData?.content?.length 
-                ? `Showing ${educationData.content.length} cached lessons` 
-                : 'Using offline content - connect to view full library'
-              }
+            <Text className="mb-3 text-center text-sm text-orange-700">
+              {educationData?.content?.length
+                ? `Showing ${educationData.content.length} cached lessons`
+                : 'Using offline content - connect to view full library'}
             </Text>
             <Pressable
               onPress={handleRetry}
-              className="bg-orange-500 rounded-lg px-4 py-2"
+              className="rounded-lg bg-orange-500 px-4 py-2"
               accessibilityRole="button"
               accessibilityLabel="Retry connection"
               accessibilityHint="Try to reconnect and load fresh content"
             >
-              <Text className="text-white text-center text-sm font-medium">
+              <Text className="text-center text-sm font-medium text-white">
                 Try Again
               </Text>
             </Pressable>
@@ -274,7 +302,7 @@ const EducationScreenContent = React.memo(() => {
         )}
 
         {/* Age Tier Selector */}
-        <View className="-mt-4 mx-6 mb-6 rounded-xl bg-white p-4 shadow-lg">
+        <View className="mx-6 -mt-4 mb-6 rounded-xl bg-white p-4 shadow-lg">
           <Text className="mb-3 text-sm font-medium text-charcoal-600">
             Select Age Group
           </Text>
@@ -344,7 +372,9 @@ const EducationScreenContent = React.memo(() => {
                     </View>
                     <View className="flex-row items-center gap-2">
                       <KnowledgeBadge category={content.category as any} />
-                      <View className={`rounded-full px-2 py-0.5 ${getDifficultyColor(content.difficulty)}`}>
+                      <View
+                        className={`rounded-full px-2 py-0.5 ${getDifficultyColor(content.difficulty)}`}
+                      >
                         <Text className="text-xs font-medium">
                           {content.difficulty?.toLowerCase()}
                         </Text>
@@ -379,7 +409,7 @@ const EducationScreenContent = React.memo(() => {
               <Pressable
                 key={category.id}
                 onPress={() => handleCategoryPress(category.id)}
-                className="rounded-xl bg-white border border-neutral-200 p-4"
+                className="rounded-xl border border-neutral-200 bg-white p-4"
                 accessibilityRole="button"
                 accessibilityLabel={`Browse ${category.title} category`}
                 accessibilityHint={`View ${category.count} lessons about ${category.description}`}

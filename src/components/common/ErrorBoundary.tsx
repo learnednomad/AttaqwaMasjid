@@ -1,6 +1,6 @@
-import React, { Component, ErrorInfo, ReactNode } from 'react';
-import { View, Text, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import React, { Component, type ErrorInfo, type ReactNode } from 'react';
+import { Pressable, Text, View } from 'react-native';
 
 interface Props {
   children: ReactNode;
@@ -41,22 +41,23 @@ export class ErrorBoundary extends Component<Props, State> {
 
       return (
         <View className="flex-1 items-center justify-center bg-white px-6">
-          <View className="rounded-xl bg-red-50 p-6 w-full max-w-md">
-            <View className="items-center mb-4">
-              <View className="rounded-full bg-red-100 p-3 mb-3">
+          <View className="w-full max-w-md rounded-xl bg-red-50 p-6">
+            <View className="mb-4 items-center">
+              <View className="mb-3 rounded-full bg-red-100 p-3">
                 <Ionicons name="alert-circle" size={32} color="#DC2626" />
               </View>
-              <Text className="text-lg font-bold text-charcoal-900 text-center">
-                Something went wrong
+              <Text className="text-center text-lg font-bold text-charcoal-900">
+                Connection Issue
               </Text>
-              <Text className="text-sm text-charcoal-600 text-center mt-2">
-                We're sorry, but something unexpected happened. Please try again.
+              <Text className="mt-2 text-center text-sm text-charcoal-600">
+                We'll keep trying to connect, In Sha Allah. Please check your
+                network and try again.
               </Text>
             </View>
 
             {__DEV__ && this.state.error && (
-              <View className="bg-red-100 p-3 rounded-lg mb-4">
-                <Text className="text-xs text-red-700 font-mono">
+              <View className="mb-4 rounded-lg bg-red-100 p-3">
+                <Text className="font-mono text-xs text-red-700">
                   {this.state.error.message}
                 </Text>
               </View>
@@ -65,13 +66,13 @@ export class ErrorBoundary extends Component<Props, State> {
             {this.props.showRetry !== false && (
               <Pressable
                 onPress={this.handleRetry}
-                className="bg-primary-500 rounded-lg px-6 py-3"
+                className="rounded-lg bg-primary-500 px-6 py-3"
                 accessibilityRole="button"
                 accessibilityLabel="Try again"
                 accessibilityHint="Retry the failed operation"
               >
-                <Text className="text-white font-semibold text-center">
-                  Try Again
+                <Text className="text-center font-semibold text-white">
+                  Try Again, In Sha Allah
                 </Text>
               </Pressable>
             )}
@@ -113,16 +114,17 @@ export const EducationErrorFallback: React.FC<{
   onGoBack?: () => void;
 }> = ({ error, onRetry, onGoBack }) => (
   <View className="flex-1 items-center justify-center bg-white px-6">
-    <View className="rounded-xl bg-orange-50 p-6 w-full max-w-md">
-      <View className="items-center mb-4">
-        <View className="rounded-full bg-orange-100 p-3 mb-3">
+    <View className="w-full max-w-md rounded-xl bg-orange-50 p-6">
+      <View className="mb-4 items-center">
+        <View className="mb-3 rounded-full bg-orange-100 p-3">
           <Ionicons name="school-outline" size={32} color="#EA580C" />
         </View>
-        <Text className="text-lg font-bold text-charcoal-900 text-center">
-          Learning Content Unavailable
+        <Text className="text-center text-lg font-bold text-charcoal-900">
+          Islamic Content Temporarily Unavailable
         </Text>
-        <Text className="text-sm text-charcoal-600 text-center mt-2">
-          We couldn't load the educational content. This might be due to a network issue or the content is temporarily unavailable.
+        <Text className="mt-2 text-center text-sm text-charcoal-600">
+          We couldn't load the Islamic educational content. Please check your
+          connection and we'll try again, In Sha Allah.
         </Text>
       </View>
 
@@ -130,26 +132,26 @@ export const EducationErrorFallback: React.FC<{
         {onRetry && (
           <Pressable
             onPress={onRetry}
-            className="bg-primary-500 rounded-lg px-6 py-3"
+            className="rounded-lg bg-primary-500 px-6 py-3"
             accessibilityRole="button"
             accessibilityLabel="Retry loading content"
             accessibilityHint="Try to load the educational content again"
           >
-            <Text className="text-white font-semibold text-center">
+            <Text className="text-center font-semibold text-white">
               Try Again
             </Text>
           </Pressable>
         )}
-        
+
         {onGoBack && (
           <Pressable
             onPress={onGoBack}
-            className="border border-primary-500 rounded-lg px-6 py-3"
+            className="rounded-lg border border-primary-500 px-6 py-3"
             accessibilityRole="button"
             accessibilityLabel="Go back"
             accessibilityHint="Return to the previous screen"
           >
-            <Text className="text-primary-600 font-semibold text-center">
+            <Text className="text-center font-semibold text-primary-600">
               Go Back
             </Text>
           </Pressable>

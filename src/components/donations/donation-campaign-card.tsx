@@ -1,6 +1,7 @@
 import React from 'react';
-import { View, Pressable } from 'react-native';
-import { Text, Image, ProgressBar } from '@/components/ui';
+import { Pressable, View } from 'react-native';
+
+import { Image, ProgressBar, Text } from '@/components/ui';
 import type { DonationCampaign } from '@/types';
 
 interface DonationCampaignCardProps {
@@ -8,11 +9,16 @@ interface DonationCampaignCardProps {
   onPress?: () => void;
 }
 
-export function DonationCampaignCard({ campaign, onPress }: DonationCampaignCardProps) {
-  const progressPercentage = (campaign.currentAmount / campaign.targetAmount) * 100;
+export function DonationCampaignCard({
+  campaign,
+  onPress,
+}: DonationCampaignCardProps) {
+  const progressPercentage =
+    (campaign.currentAmount / campaign.targetAmount) * 100;
   const remainingAmount = campaign.targetAmount - campaign.currentAmount;
   const daysLeft = Math.ceil(
-    (new Date(campaign.endDate).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24)
+    (new Date(campaign.endDate).getTime() - new Date().getTime()) /
+      (1000 * 60 * 60 * 24)
   );
 
   const getTypeColor = () => {
@@ -69,7 +75,10 @@ export function DonationCampaignCard({ campaign, onPress }: DonationCampaignCard
           <Text className="mb-2 text-lg font-semibold text-charcoal-900">
             {campaign.title}
           </Text>
-          <Text className="mb-4 text-sm leading-5 text-charcoal-600" numberOfLines={2}>
+          <Text
+            className="mb-4 text-sm leading-5 text-charcoal-600"
+            numberOfLines={2}
+          >
             {campaign.description}
           </Text>
 

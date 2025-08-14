@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
-import { View, ScrollView, Pressable, Dimensions } from 'react-native';
-import { Text, FocusAwareStatusBar } from '@/components/ui';
-import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import type { UserProgress, EducationalContent } from '@/types';
+import { useRouter } from 'expo-router';
+import React, { useState } from 'react';
+import { Dimensions, Pressable, ScrollView, View } from 'react-native';
+
+import { FocusAwareStatusBar, Text } from '@/components/ui';
+import type { EducationalContent, UserProgress } from '@/types';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
@@ -138,17 +139,23 @@ const TOTAL_LESSONS = 45;
 
 export default function ProgressScreen() {
   const router = useRouter();
-  const [selectedTab, setSelectedTab] = useState<'overview' | 'achievements' | 'history'>('overview');
+  const [selectedTab, setSelectedTab] = useState<
+    'overview' | 'achievements' | 'history'
+  >('overview');
 
   const calculateOverallProgress = () => {
-    const totalProgress = MOCK_USER_PROGRESS.reduce((sum, progress) => sum + progress.progress, 0);
+    const totalProgress = MOCK_USER_PROGRESS.reduce(
+      (sum, progress) => sum + progress.progress,
+      0
+    );
     return Math.round(totalProgress / MOCK_USER_PROGRESS.length);
   };
 
   const getRecentActivity = () => {
-    return MOCK_USER_PROGRESS
-      .sort((a, b) => new Date(b.lastAccessed).getTime() - new Date(a.lastAccessed).getTime())
-      .slice(0, 5);
+    return MOCK_USER_PROGRESS.sort(
+      (a, b) =>
+        new Date(b.lastAccessed).getTime() - new Date(a.lastAccessed).getTime()
+    ).slice(0, 5);
   };
 
   const formatDate = (dateString: string) => {
@@ -156,13 +163,13 @@ export default function ProgressScreen() {
     const now = new Date();
     const diffTime = now.getTime() - date.getTime();
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    
+
     if (diffDays === 0) return 'Today';
     if (diffDays === 1) return 'Yesterday';
     if (diffDays < 7) return `${diffDays} days ago`;
-    return date.toLocaleDateString('en-US', { 
-      month: 'short', 
-      day: 'numeric' 
+    return date.toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
     });
   };
 
@@ -173,33 +180,45 @@ export default function ProgressScreen() {
         <View className="flex-1 rounded-xl bg-primary-50 p-4">
           <View className="mb-2 flex-row items-center">
             <Ionicons name="flame" size={20} color="#238548" />
-            <Text className="ml-1 text-xs font-medium text-primary-600">STREAK</Text>
+            <Text className="ml-1 text-xs font-medium text-primary-600">
+              STREAK
+            </Text>
           </View>
-          <Text className="text-2xl font-bold text-primary-700">{LEARNING_STREAK}</Text>
+          <Text className="text-2xl font-bold text-primary-700">
+            {LEARNING_STREAK}
+          </Text>
           <Text className="text-xs text-primary-600">days</Text>
         </View>
 
         <View className="flex-1 rounded-xl bg-secondary-50 p-4">
           <View className="mb-2 flex-row items-center">
             <Ionicons name="time" size={20} color="#D97706" />
-            <Text className="ml-1 text-xs font-medium text-secondary-600">HOURS</Text>
+            <Text className="ml-1 text-xs font-medium text-secondary-600">
+              HOURS
+            </Text>
           </View>
-          <Text className="text-2xl font-bold text-secondary-700">{TOTAL_HOURS}</Text>
+          <Text className="text-2xl font-bold text-secondary-700">
+            {TOTAL_HOURS}
+          </Text>
           <Text className="text-xs text-secondary-600">total</Text>
         </View>
 
         <View className="flex-1 rounded-xl bg-green-50 p-4">
           <View className="mb-2 flex-row items-center">
             <Ionicons name="checkmark-circle" size={20} color="#059669" />
-            <Text className="ml-1 text-xs font-medium text-green-600">COMPLETED</Text>
+            <Text className="ml-1 text-xs font-medium text-green-600">
+              COMPLETED
+            </Text>
           </View>
-          <Text className="text-2xl font-bold text-green-700">{COMPLETED_LESSONS}</Text>
+          <Text className="text-2xl font-bold text-green-700">
+            {COMPLETED_LESSONS}
+          </Text>
           <Text className="text-xs text-green-600">lessons</Text>
         </View>
       </View>
 
       {/* Overall Progress */}
-      <View className="mb-6 rounded-xl bg-white border border-neutral-200 p-6">
+      <View className="mb-6 rounded-xl border border-neutral-200 bg-white p-6">
         <Text className="mb-4 text-lg font-semibold text-charcoal-900">
           Overall Progress
         </Text>
@@ -212,7 +231,7 @@ export default function ProgressScreen() {
           </Text>
         </View>
         <View className="h-3 rounded-full bg-neutral-200">
-          <View 
+          <View
             className="h-3 rounded-full bg-primary-500"
             style={{ width: `${(COMPLETED_LESSONS / TOTAL_LESSONS) * 100}%` }}
           />
@@ -220,16 +239,31 @@ export default function ProgressScreen() {
       </View>
 
       {/* Categories Progress */}
-      <View className="mb-6 rounded-xl bg-white border border-neutral-200 p-6">
+      <View className="mb-6 rounded-xl border border-neutral-200 bg-white p-6">
         <Text className="mb-4 text-lg font-semibold text-charcoal-900">
           Categories Progress
         </Text>
         <View className="gap-4">
           {[
             { name: 'Quran Studies', completed: 3, total: 8, color: '#238548' },
-            { name: 'Hadith Sciences', completed: 2, total: 6, color: '#D97706' },
-            { name: 'Islamic Jurisprudence', completed: 1, total: 5, color: '#1E3A8A' },
-            { name: 'General Knowledge', completed: 2, total: 4, color: '#EA580C' },
+            {
+              name: 'Hadith Sciences',
+              completed: 2,
+              total: 6,
+              color: '#D97706',
+            },
+            {
+              name: 'Islamic Jurisprudence',
+              completed: 1,
+              total: 5,
+              color: '#1E3A8A',
+            },
+            {
+              name: 'General Knowledge',
+              completed: 2,
+              total: 4,
+              color: '#EA580C',
+            },
           ].map((category) => (
             <View key={category.name}>
               <View className="mb-2 flex-row items-center justify-between">
@@ -241,11 +275,11 @@ export default function ProgressScreen() {
                 </Text>
               </View>
               <View className="h-2 rounded-full bg-neutral-200">
-                <View 
+                <View
                   className="h-2 rounded-full"
-                  style={{ 
+                  style={{
                     width: `${(category.completed / category.total) * 100}%`,
-                    backgroundColor: category.color 
+                    backgroundColor: category.color,
                   }}
                 />
               </View>
@@ -255,7 +289,7 @@ export default function ProgressScreen() {
       </View>
 
       {/* Recent Activity */}
-      <View className="mb-6 rounded-xl bg-white border border-neutral-200 p-6">
+      <View className="mb-6 rounded-xl border border-neutral-200 bg-white p-6">
         <Text className="mb-4 text-lg font-semibold text-charcoal-900">
           Recent Activity
         </Text>
@@ -267,7 +301,9 @@ export default function ProgressScreen() {
             return (
               <Pressable
                 key={progress.contentId}
-                onPress={() => router.push(`/education/content/${progress.contentId}`)}
+                onPress={() =>
+                  router.push(`/education/content/${progress.contentId}`)
+                }
                 className="rounded-lg bg-neutral-50 p-3"
               >
                 <View className="flex-row items-center justify-between">
@@ -281,16 +317,22 @@ export default function ProgressScreen() {
                       </Text>
                       {progress.completed && (
                         <>
-                          <View className="mx-2 h-1 w-1 rounded-full bg-charcoal-300" />
+                          <View className="mx-2 size-1 rounded-full bg-charcoal-300" />
                           <View className="flex-row items-center">
-                            <Ionicons name="checkmark-circle" size={12} color="#059669" />
-                            <Text className="ml-1 text-xs text-green-600">Completed</Text>
+                            <Ionicons
+                              name="checkmark-circle"
+                              size={12}
+                              color="#059669"
+                            />
+                            <Text className="ml-1 text-xs text-green-600">
+                              Completed
+                            </Text>
                           </View>
                         </>
                       )}
                       {progress.quizScore && (
                         <>
-                          <View className="mx-2 h-1 w-1 rounded-full bg-charcoal-300" />
+                          <View className="mx-2 size-1 rounded-full bg-charcoal-300" />
                           <Text className="text-xs text-primary-600">
                             Quiz: {progress.quizScore}%
                           </Text>
@@ -299,7 +341,7 @@ export default function ProgressScreen() {
                     </View>
                   </View>
                   <View className="ml-3">
-                    <View className="h-8 w-8 items-center justify-center rounded-full bg-primary-100">
+                    <View className="size-8 items-center justify-center rounded-full bg-primary-100">
                       <Text className="text-xs font-bold text-primary-600">
                         {progress.progress}%
                       </Text>
@@ -321,8 +363,8 @@ export default function ProgressScreen() {
           <View
             key={achievement.id}
             className={`rounded-xl border p-4 ${
-              achievement.earned 
-                ? 'border-primary-200 bg-primary-50' 
+              achievement.earned
+                ? 'border-primary-200 bg-primary-50'
                 : 'border-neutral-200 bg-white'
             }`}
           >
@@ -340,13 +382,18 @@ export default function ProgressScreen() {
                     {achievement.title}
                   </Text>
                   {achievement.earned && (
-                    <Ionicons name="checkmark-circle" size={20} color="#059669" className="ml-2" />
+                    <Ionicons
+                      name="checkmark-circle"
+                      size={20}
+                      color="#059669"
+                      className="ml-2"
+                    />
                   )}
                 </View>
                 <Text className="mt-1 text-sm text-charcoal-600">
                   {achievement.description}
                 </Text>
-                
+
                 {achievement.earned ? (
                   <Text className="mt-2 text-xs text-primary-600">
                     Earned {formatDate(achievement.dateEarned!)}
@@ -358,13 +405,18 @@ export default function ProgressScreen() {
                         Progress: {achievement.progress}/{achievement.total}
                       </Text>
                       <Text className="text-xs text-charcoal-500">
-                        {Math.round((achievement.progress / achievement.total) * 100)}%
+                        {Math.round(
+                          (achievement.progress / achievement.total) * 100
+                        )}
+                        %
                       </Text>
                     </View>
                     <View className="h-2 rounded-full bg-neutral-200">
-                      <View 
+                      <View
                         className="h-2 rounded-full bg-primary-500"
-                        style={{ width: `${(achievement.progress / achievement.total) * 100}%` }}
+                        style={{
+                          width: `${(achievement.progress / achievement.total) * 100}%`,
+                        }}
                       />
                     </View>
                   </View>
@@ -380,76 +432,90 @@ export default function ProgressScreen() {
   const renderHistory = () => (
     <View className="px-6">
       <View className="gap-3">
-        {MOCK_USER_PROGRESS
-          .sort((a, b) => new Date(b.lastAccessed).getTime() - new Date(a.lastAccessed).getTime())
-          .map((progress) => {
-            const content = MOCK_CONTENT[progress.contentId];
-            if (!content) return null;
+        {MOCK_USER_PROGRESS.sort(
+          (a, b) =>
+            new Date(b.lastAccessed).getTime() -
+            new Date(a.lastAccessed).getTime()
+        ).map((progress) => {
+          const content = MOCK_CONTENT[progress.contentId];
+          if (!content) return null;
 
-            return (
-              <Pressable
-                key={progress.contentId}
-                onPress={() => router.push(`/education/content/${progress.contentId}`)}
-                className="rounded-xl bg-white border border-neutral-200 p-4"
-              >
-                <View className="flex-row items-center justify-between">
-                  <View className="flex-1">
-                    <Text className="text-base font-medium text-charcoal-900">
-                      {content.title}
+          return (
+            <Pressable
+              key={progress.contentId}
+              onPress={() =>
+                router.push(`/education/content/${progress.contentId}`)
+              }
+              className="rounded-xl border border-neutral-200 bg-white p-4"
+            >
+              <View className="flex-row items-center justify-between">
+                <View className="flex-1">
+                  <Text className="text-base font-medium text-charcoal-900">
+                    {content.title}
+                  </Text>
+                  <Text className="mt-1 text-sm text-charcoal-600">
+                    {content.description}
+                  </Text>
+                  <View className="mt-2 flex-row items-center">
+                    <Text className="text-xs text-charcoal-500">
+                      Last accessed: {formatDate(progress.lastAccessed)}
                     </Text>
-                    <Text className="mt-1 text-sm text-charcoal-600">
-                      {content.description}
+                    <View className="mx-2 size-1 rounded-full bg-charcoal-300" />
+                    <Text className="text-xs text-charcoal-500">
+                      {progress.timeSpent} min spent
                     </Text>
-                    <View className="mt-2 flex-row items-center">
-                      <Text className="text-xs text-charcoal-500">
-                        Last accessed: {formatDate(progress.lastAccessed)}
-                      </Text>
-                      <View className="mx-2 h-1 w-1 rounded-full bg-charcoal-300" />
-                      <Text className="text-xs text-charcoal-500">
-                        {progress.timeSpent} min spent
-                      </Text>
-                    </View>
-                    
-                    {/* Progress Bar */}
-                    <View className="mt-3">
-                      <View className="mb-1 flex-row items-center justify-between">
-                        <Text className="text-xs text-charcoal-500">Progress</Text>
-                        <Text className="text-xs font-medium text-primary-600">
-                          {progress.progress}%
-                        </Text>
-                      </View>
-                      <View className="h-2 rounded-full bg-neutral-200">
-                        <View 
-                          className="h-2 rounded-full bg-primary-500"
-                          style={{ width: `${progress.progress}%` }}
-                        />
-                      </View>
-                    </View>
                   </View>
-                  
-                  <View className="ml-4 items-center">
-                    {progress.completed ? (
-                      <View className="mb-2">
-                        <Ionicons name="checkmark-circle" size={24} color="#059669" />
-                      </View>
-                    ) : (
-                      <View className="mb-2">
-                        <Ionicons name="play-circle-outline" size={24} color="#737373" />
-                      </View>
-                    )}
-                    
-                    {progress.quizScore && (
-                      <View className="rounded-full bg-secondary-100 px-2 py-1">
-                        <Text className="text-xs font-medium text-secondary-700">
-                          Quiz: {progress.quizScore}%
-                        </Text>
-                      </View>
-                    )}
+
+                  {/* Progress Bar */}
+                  <View className="mt-3">
+                    <View className="mb-1 flex-row items-center justify-between">
+                      <Text className="text-xs text-charcoal-500">
+                        Progress
+                      </Text>
+                      <Text className="text-xs font-medium text-primary-600">
+                        {progress.progress}%
+                      </Text>
+                    </View>
+                    <View className="h-2 rounded-full bg-neutral-200">
+                      <View
+                        className="h-2 rounded-full bg-primary-500"
+                        style={{ width: `${progress.progress}%` }}
+                      />
+                    </View>
                   </View>
                 </View>
-              </Pressable>
-            );
-          })}
+
+                <View className="ml-4 items-center">
+                  {progress.completed ? (
+                    <View className="mb-2">
+                      <Ionicons
+                        name="checkmark-circle"
+                        size={24}
+                        color="#059669"
+                      />
+                    </View>
+                  ) : (
+                    <View className="mb-2">
+                      <Ionicons
+                        name="play-circle-outline"
+                        size={24}
+                        color="#737373"
+                      />
+                    </View>
+                  )}
+
+                  {progress.quizScore && (
+                    <View className="rounded-full bg-secondary-100 px-2 py-1">
+                      <Text className="text-xs font-medium text-secondary-700">
+                        Quiz: {progress.quizScore}%
+                      </Text>
+                    </View>
+                  )}
+                </View>
+              </View>
+            </Pressable>
+          );
+        })}
       </View>
     </View>
   );
@@ -478,7 +544,7 @@ export default function ProgressScreen() {
         </View>
 
         {/* Tab Navigation */}
-        <View className="-mt-4 mx-6 mb-6 rounded-xl bg-white p-2 shadow-lg">
+        <View className="mx-6 -mt-4 mb-6 rounded-xl bg-white p-2 shadow-lg">
           <View className="flex-row">
             {[
               { key: 'overview', label: 'Overview' },
@@ -494,7 +560,9 @@ export default function ProgressScreen() {
               >
                 <Text
                   className={`text-center text-sm font-medium ${
-                    selectedTab === tab.key ? 'text-primary-700' : 'text-charcoal-600'
+                    selectedTab === tab.key
+                      ? 'text-primary-700'
+                      : 'text-charcoal-600'
                   }`}
                 >
                   {tab.label}

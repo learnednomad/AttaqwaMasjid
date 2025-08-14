@@ -1,12 +1,13 @@
-import React from 'react';
-import { View, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
-import { useRouter } from 'expo-router';
-import { useForm, Controller } from 'react-hook-form';
-import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Text, Button, Input, FocusAwareStatusBar } from '@/components/ui';
-import { useLogin } from '@/api/auth/use-auth';
+import { useRouter } from 'expo-router';
+import React from 'react';
+import { Controller, useForm } from 'react-hook-form';
+import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { showMessage } from 'react-native-flash-message';
+import { z } from 'zod';
+
+import { useLogin } from '@/api/auth/use-auth';
+import { Button, FocusAwareStatusBar, Input, Text } from '@/components/ui';
 
 const loginSchema = z.object({
   email: z.string().email('Invalid email address'),
@@ -42,7 +43,8 @@ export default function LoginScreen() {
       },
       onError: (error: any) => {
         showMessage({
-          message: error?.response?.data?.message || 'Invalid email or password',
+          message:
+            error?.response?.data?.message || 'Invalid email or password',
           type: 'danger',
         });
       },
@@ -63,7 +65,7 @@ export default function LoginScreen() {
           <View className="flex-1 justify-center px-6 py-12">
             {/* Logo and Title */}
             <View className="mb-8 items-center">
-              <View className="mb-4 h-24 w-24 items-center justify-center rounded-full bg-primary-100">
+              <View className="mb-4 size-24 items-center justify-center rounded-full bg-primary-100">
                 <Text className="text-4xl font-bold text-primary-600">AT</Text>
               </View>
               <Text className="text-3xl font-bold text-charcoal-900">

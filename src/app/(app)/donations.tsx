@@ -1,44 +1,50 @@
-import React from 'react';
-import { View, ScrollView, RefreshControl, Pressable } from 'react-native';
-import { Text, FocusAwareStatusBar, Button } from '@/components/ui';
-import { DonationCampaignCard } from '@/components/donations/donation-campaign-card';
 import { useRouter } from 'expo-router';
-import type { DonationCampaign } from '@/types';
+import React from 'react';
+import { Pressable, RefreshControl, ScrollView, View } from 'react-native';
+
+import { DonationCampaignCard } from '@/components/donations/donation-campaign-card';
+import { Button, FocusAwareStatusBar, Text } from '@/components/ui';
 import { DONATION_CAMPAIGNS } from '@/data/masjid-data';
+import type { DonationCampaign } from '@/types';
 
 // Real Masjid At-Taqwa donation campaigns
-const realCampaigns: DonationCampaign[] = DONATION_CAMPAIGNS.map(campaign => ({
-  id: campaign.id,
-  title: campaign.title,
-  description: campaign.description,
-  targetAmount: campaign.targetAmount,
-  currentAmount: campaign.currentAmount,
-  type: campaign.type as 'zakat' | 'sadaqah' | 'masjid' | 'special',
-  startDate: new Date().toISOString(),
-  endDate: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString(), // 1 year from now
-  active: campaign.active,
-  createdAt: new Date().toISOString(),
-  updatedAt: new Date().toISOString(),
-}));
+const realCampaigns: DonationCampaign[] = DONATION_CAMPAIGNS.map(
+  (campaign) => ({
+    id: campaign.id,
+    title: campaign.title,
+    description: campaign.description,
+    targetAmount: campaign.targetAmount,
+    currentAmount: campaign.currentAmount,
+    type: campaign.type as 'zakat' | 'sadaqah' | 'masjid' | 'special',
+    startDate: new Date().toISOString(),
+    endDate: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString(), // 1 year from now
+    active: campaign.active,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  })
+);
 
 export default function DonationsScreen() {
   const router = useRouter();
   const [refreshing, setRefreshing] = React.useState(false);
-  const [selectedType, setSelectedType] = React.useState<'all' | 'zakat' | 'sadaqah' | 'masjid'>('all');
+  const [selectedType, setSelectedType] = React.useState<
+    'all' | 'zakat' | 'sadaqah' | 'masjid'
+  >('all');
 
   const onRefresh = React.useCallback(async () => {
     setRefreshing(true);
     // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    await new Promise((resolve) => setTimeout(resolve, 1000));
     setRefreshing(false);
   }, []);
 
-  const filteredCampaigns = selectedType === 'all'
-    ? realCampaigns
-    : realCampaigns.filter(c => c.type === selectedType);
+  const filteredCampaigns =
+    selectedType === 'all'
+      ? realCampaigns
+      : realCampaigns.filter((c) => c.type === selectedType);
 
-  const activeCampaigns = filteredCampaigns.filter(c => c.active);
-  const completedCampaigns = filteredCampaigns.filter(c => !c.active);
+  const activeCampaigns = filteredCampaigns.filter((c) => c.active);
+  const completedCampaigns = filteredCampaigns.filter((c) => !c.active);
 
   const handleCampaignPress = (campaign: DonationCampaign) => {
     router.push(`/donation/${campaign.id}`);
@@ -59,7 +65,7 @@ export default function DonationsScreen() {
           }
         >
           {/* Header */}
-          <View className="bg-primary-500 px-6 pb-6 pt-6">
+          <View className="bg-primary-500 p-6">
             <Text className="text-2xl font-bold text-white">
               Donations & Zakat
             </Text>
@@ -109,9 +115,7 @@ export default function DonationsScreen() {
                 key={type}
                 onPress={() => setSelectedType(type as any)}
                 className={`mr-3 rounded-full px-4 py-2 ${
-                  selectedType === type
-                    ? 'bg-primary-500'
-                    : 'bg-neutral-100'
+                  selectedType === type ? 'bg-primary-500' : 'bg-neutral-100'
                 }`}
               >
                 <Text
@@ -119,9 +123,13 @@ export default function DonationsScreen() {
                     selectedType === type ? 'text-white' : 'text-charcoal-700'
                   }`}
                 >
-                  {type === 'masjid' ? 'Masjid Fund' : 
-                   type === 'funeral' ? 'Cemetery Project' :
-                   type === 'sadaqah' ? 'Sadaqa' : type}
+                  {type === 'masjid'
+                    ? 'Masjid Fund'
+                    : type === 'funeral'
+                      ? 'Cemetery Project'
+                      : type === 'sadaqah'
+                        ? 'Sadaqa'
+                        : type}
                 </Text>
               </Pressable>
             ))}

@@ -1,8 +1,9 @@
-import React from 'react';
-import { View, ScrollView, RefreshControl, Pressable } from 'react-native';
-import { Text, FocusAwareStatusBar, Button } from '@/components/ui';
-import { EventCard } from '@/components/events/event-card';
 import { useRouter } from 'expo-router';
+import React from 'react';
+import { Pressable, RefreshControl, ScrollView, View } from 'react-native';
+
+import { EventCard } from '@/components/events/event-card';
+import { Button, FocusAwareStatusBar, Text } from '@/components/ui';
 import type { Event } from '@/types';
 
 // Mock data
@@ -10,7 +11,8 @@ const mockEvents: Event[] = [
   {
     id: '1',
     title: 'Jummah Khutbah: Living with Purpose',
-    description: 'Join us for this week\'s Jummah prayer and an inspiring khutbah about finding and living with purpose in Islam.',
+    description:
+      "Join us for this week's Jummah prayer and an inspiring khutbah about finding and living with purpose in Islam.",
     startTime: '2024-01-19T12:30:00Z',
     endTime: '2024-01-19T13:30:00Z',
     location: 'Main Prayer Hall',
@@ -23,7 +25,8 @@ const mockEvents: Event[] = [
   {
     id: '2',
     title: 'Family Night: Islamic Trivia & Dinner',
-    description: 'A fun evening for the whole family with Islamic trivia, games, and a complimentary dinner. All ages welcome!',
+    description:
+      'A fun evening for the whole family with Islamic trivia, games, and a complimentary dinner. All ages welcome!',
     startTime: '2024-01-20T18:00:00Z',
     endTime: '2024-01-20T20:30:00Z',
     location: 'Community Hall',
@@ -38,7 +41,8 @@ const mockEvents: Event[] = [
   {
     id: '3',
     title: 'Youth Basketball Tournament',
-    description: 'Annual youth basketball tournament for ages 13-18. Teams of 5, registration deadline is January 25th.',
+    description:
+      'Annual youth basketball tournament for ages 13-18. Teams of 5, registration deadline is January 25th.',
     startTime: '2024-01-27T10:00:00Z',
     endTime: '2024-01-27T16:00:00Z',
     location: 'Sports Complex',
@@ -53,7 +57,8 @@ const mockEvents: Event[] = [
   {
     id: '4',
     title: 'Sisters Tea & Tafseer',
-    description: 'Monthly sisters gathering featuring tea, refreshments, and tafseer of Surah Maryam. Childcare provided.',
+    description:
+      'Monthly sisters gathering featuring tea, refreshments, and tafseer of Surah Maryam. Childcare provided.',
     startTime: '2024-01-21T14:00:00Z',
     endTime: '2024-01-21T16:00:00Z',
     location: 'Sisters Prayer Hall',
@@ -66,7 +71,8 @@ const mockEvents: Event[] = [
   {
     id: '5',
     title: 'Masjid Renovation Fundraiser',
-    description: 'Join us for a special fundraising dinner to support the masjid renovation project. Your contribution makes a difference!',
+    description:
+      'Join us for a special fundraising dinner to support the masjid renovation project. Your contribution makes a difference!',
     startTime: '2024-02-03T18:30:00Z',
     endTime: '2024-02-03T21:00:00Z',
     location: 'Banquet Hall',
@@ -84,17 +90,19 @@ const mockEvents: Event[] = [
 export default function EventsScreen() {
   const router = useRouter();
   const [refreshing, setRefreshing] = React.useState(false);
-  const [filter, setFilter] = React.useState<'all' | 'upcoming' | 'past'>('upcoming');
+  const [filter, setFilter] = React.useState<'all' | 'upcoming' | 'past'>(
+    'upcoming'
+  );
 
   const onRefresh = React.useCallback(async () => {
     setRefreshing(true);
     // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    await new Promise((resolve) => setTimeout(resolve, 1000));
     setRefreshing(false);
   }, []);
 
   const now = new Date();
-  const filteredEvents = mockEvents.filter(event => {
+  const filteredEvents = mockEvents.filter((event) => {
     const eventDate = new Date(event.startTime);
     if (filter === 'upcoming') {
       return eventDate >= now;
@@ -119,7 +127,7 @@ export default function EventsScreen() {
           }
         >
           {/* Header */}
-          <View className="bg-primary-500 px-6 pb-6 pt-6">
+          <View className="bg-primary-500 p-6">
             <Text className="text-2xl font-bold text-white">
               Upcoming Events
             </Text>
@@ -135,9 +143,7 @@ export default function EventsScreen() {
                 key={type}
                 onPress={() => setFilter(type as any)}
                 className={`mr-3 rounded-full px-4 py-2 ${
-                  filter === type
-                    ? 'bg-primary-500'
-                    : 'bg-neutral-100'
+                  filter === type ? 'bg-primary-500' : 'bg-neutral-100'
                 }`}
               >
                 <Text

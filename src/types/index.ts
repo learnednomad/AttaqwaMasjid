@@ -18,10 +18,25 @@ export interface PrayerTime {
 
 export interface DailyPrayerTimes {
   date: string;
-  hijriDate: string;
-  prayers: PrayerTime[];
+  hijriDate?: string;
+  fajr: string;
   sunrise: string;
-  sunset: string;
+  dhuhr: string;
+  asr: string;
+  maghrib: string;
+  isha: string;
+  sunset?: string; // Some APIs provide sunset separately
+  qibla: number;
+  prayers: PrayerTime[]; // Computed from individual times
+  // Metadata for offline support and Islamic context
+  _metadata?: {
+    isOffline: boolean;
+    source: 'api' | 'fallback' | 'cache';
+    location: string;
+    lastUpdated: string;
+    accuracy: 'precise' | 'approximate' | 'fallback';
+    cacheExpiry?: string;
+  };
 }
 
 export interface Announcement {

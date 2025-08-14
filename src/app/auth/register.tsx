@@ -1,23 +1,26 @@
-import React from 'react';
-import { View, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
-import { useRouter } from 'expo-router';
-import { useForm, Controller } from 'react-hook-form';
-import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Text, Button, Input, FocusAwareStatusBar } from '@/components/ui';
-import { useRegister } from '@/api/auth/use-auth';
+import { useRouter } from 'expo-router';
+import React from 'react';
+import { Controller, useForm } from 'react-hook-form';
+import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { showMessage } from 'react-native-flash-message';
+import { z } from 'zod';
 
-const registerSchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters'),
-  email: z.string().email('Invalid email address'),
-  phone: z.string().min(10, 'Phone number must be at least 10 digits'),
-  password: z.string().min(6, 'Password must be at least 6 characters'),
-  confirmPassword: z.string(),
-}).refine((data) => data.password === data.confirmPassword, {
-  message: "Passwords don't match",
-  path: ['confirmPassword'],
-});
+import { useRegister } from '@/api/auth/use-auth';
+import { Button, FocusAwareStatusBar, Input, Text } from '@/components/ui';
+
+const registerSchema = z
+  .object({
+    name: z.string().min(2, 'Name must be at least 2 characters'),
+    email: z.string().email('Invalid email address'),
+    phone: z.string().min(10, 'Phone number must be at least 10 digits'),
+    password: z.string().min(6, 'Password must be at least 6 characters'),
+    confirmPassword: z.string(),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords don't match",
+    path: ['confirmPassword'],
+  });
 
 type RegisterFormData = z.infer<typeof registerSchema>;
 
@@ -54,7 +57,8 @@ export default function RegisterScreen() {
         },
         onError: (error: any) => {
           showMessage({
-            message: error?.response?.data?.message || 'Failed to create account',
+            message:
+              error?.response?.data?.message || 'Failed to create account',
             type: 'danger',
           });
         },
@@ -76,7 +80,7 @@ export default function RegisterScreen() {
           <View className="flex-1 justify-center px-6 py-12">
             {/* Logo and Title */}
             <View className="mb-8 items-center">
-              <View className="mb-4 h-24 w-24 items-center justify-center rounded-full bg-primary-100">
+              <View className="mb-4 size-24 items-center justify-center rounded-full bg-primary-100">
                 <Text className="text-4xl font-bold text-primary-600">AT</Text>
               </View>
               <Text className="text-3xl font-bold text-charcoal-900">

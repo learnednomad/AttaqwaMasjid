@@ -1,6 +1,7 @@
 import React from 'react';
-import { View, Pressable } from 'react-native';
-import { Text, Image } from '@/components/ui';
+import { Pressable, View } from 'react-native';
+
+import { Image, Text } from '@/components/ui';
 import type { Event } from '@/types';
 
 interface EventCardProps {
@@ -90,7 +91,10 @@ export function EventCard({ event, onPress }: EventCardProps) {
           <Text className="mb-2 text-lg font-semibold text-charcoal-900">
             {event.title}
           </Text>
-          <Text className="mb-3 text-sm leading-5 text-charcoal-600" numberOfLines={2}>
+          <Text
+            className="mb-3 text-sm leading-5 text-charcoal-600"
+            numberOfLines={2}
+          >
             {event.description}
           </Text>
 
@@ -98,12 +102,16 @@ export function EventCard({ event, onPress }: EventCardProps) {
           <View className="mb-3 space-y-2">
             <View className="flex-row items-center">
               <Text className="text-xs text-charcoal-500">📍 </Text>
-              <Text className="text-sm text-charcoal-700">{event.location}</Text>
+              <Text className="text-sm text-charcoal-700">
+                {event.location}
+              </Text>
             </View>
             {event.speaker && (
               <View className="flex-row items-center">
                 <Text className="text-xs text-charcoal-500">🎤 </Text>
-                <Text className="text-sm text-charcoal-700">{event.speaker}</Text>
+                <Text className="text-sm text-charcoal-700">
+                  {event.speaker}
+                </Text>
               </View>
             )}
           </View>

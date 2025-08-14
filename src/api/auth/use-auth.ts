@@ -1,7 +1,9 @@
 import { useMutation } from '@tanstack/react-query';
-import { client } from '../common/client';
+
 import { signIn as setAuthToken, signOut as clearAuthToken } from '@/lib/auth';
 import type { User } from '@/types';
+
+import { client } from '../common/client';
 
 interface LoginParams {
   email: string;
@@ -41,13 +43,15 @@ const logout = async (): Promise<void> => {
 };
 
 // Get current user
-const getCurrentUser = async (): Promise<User> => {
+const _getCurrentUser = async (): Promise<User> => {
   const { data } = await client.get('/auth/me');
   return data;
 };
 
 // Refresh token
-const refreshToken = async (refreshToken: string): Promise<{ access: string; refresh: string }> => {
+const _refreshToken = async (
+  refreshToken: string
+): Promise<{ access: string; refresh: string }> => {
   const { data } = await client.post('/auth/refresh', { refreshToken });
   return data;
 };
@@ -59,8 +63,14 @@ const forgotPassword = async (email: string): Promise<{ message: string }> => {
 };
 
 // Reset password
-const resetPassword = async (token: string, newPassword: string): Promise<{ message: string }> => {
-  const { data } = await client.post('/auth/reset-password', { token, newPassword });
+const resetPassword = async (
+  token: string,
+  newPassword: string
+): Promise<{ message: string }> => {
+  const { data } = await client.post('/auth/reset-password', {
+    token,
+    newPassword,
+  });
   return data;
 };
 
@@ -104,7 +114,12 @@ export const useForgotPassword = () => {
 
 export const useResetPassword = () => {
   return useMutation({
-    mutationFn: ({ token, newPassword }: { token: string; newPassword: string }) => 
-      resetPassword(token, newPassword),
+    mutationFn: ({
+      token,
+      newPassword,
+    }: {
+      token: string;
+      newPassword: string;
+    }) => resetPassword(token, newPassword),
   });
 };

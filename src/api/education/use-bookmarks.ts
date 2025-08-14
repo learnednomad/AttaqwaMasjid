@@ -1,12 +1,17 @@
-import { createQuery, createMutation } from 'react-query-kit';
+import { createMutation, createQuery } from 'react-query-kit';
+
 import type { EducationalContent } from '@/types';
+
 import { client } from '../common';
 
 type BookmarkParams = {
   contentId: string;
 };
 
-export const useBookmarks = createQuery<EducationalContent[], { userId: string }>({
+export const useBookmarks = createQuery<
+  EducationalContent[],
+  { userId: string }
+>({
   queryKey: ['user-bookmarks'],
   fetcher: async ({ userId }): Promise<EducationalContent[]> => {
     const response = await client.get(`/users/${userId}/bookmarks`);
@@ -39,8 +44,13 @@ export const useIsBookmarked = createQuery<
   { userId: string; contentId: string }
 >({
   queryKey: ['is-bookmarked'],
-  fetcher: async ({ userId, contentId }): Promise<{ isBookmarked: boolean }> => {
-    const response = await client.get(`/users/${userId}/bookmarks/${contentId}/status`);
+  fetcher: async ({
+    userId,
+    contentId,
+  }): Promise<{ isBookmarked: boolean }> => {
+    const response = await client.get(
+      `/users/${userId}/bookmarks/${contentId}/status`
+    );
     return response.data;
   },
 });

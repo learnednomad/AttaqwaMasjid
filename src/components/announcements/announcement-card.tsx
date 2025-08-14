@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Pressable } from 'react-native';
+import { Pressable, View } from 'react-native';
+
 import { Text } from '@/components/ui';
 import type { Announcement } from '@/types';
 
@@ -8,7 +9,10 @@ interface AnnouncementCardProps {
   onPress?: () => void;
 }
 
-export function AnnouncementCard({ announcement, onPress }: AnnouncementCardProps) {
+export function AnnouncementCard({
+  announcement,
+  onPress,
+}: AnnouncementCardProps) {
   const getTypeColor = () => {
     switch (announcement.type) {
       case 'urgent':
@@ -54,12 +58,16 @@ export function AnnouncementCard({ announcement, onPress }: AnnouncementCardProp
           <View className="flex-1">
             <View className="mb-2 flex-row flex-wrap gap-2">
               <View className={`rounded-full px-3 py-1 ${getTypeColor()}`}>
-                <Text className={`text-xs font-medium capitalize ${getTypeTextColor()}`}>
+                <Text
+                  className={`text-xs font-medium capitalize ${getTypeTextColor()}`}
+                >
                   {announcement.type}
                 </Text>
               </View>
               {announcement.priority !== 'low' && (
-                <View className={`rounded-full px-3 py-1 ${getPriorityBadgeColor()}`}>
+                <View
+                  className={`rounded-full px-3 py-1 ${getPriorityBadgeColor()}`}
+                >
                   <Text className="text-xs font-medium capitalize">
                     {announcement.priority} Priority
                   </Text>

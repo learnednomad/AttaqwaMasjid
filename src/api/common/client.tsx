@@ -1,5 +1,6 @@
 import { Env } from '@env';
 import axios from 'axios';
+
 import { getToken, removeToken } from '@/lib/auth/utils';
 
 export const client = axios.create({
@@ -34,6 +35,21 @@ client.interceptors.response.use(
       // Redirect to login
       // You might want to emit an event or use a global state to handle this
     }
+
+    // Add Islamic context to error messages
+    if (error.code === 'NETWORK_ERROR' || !error.response) {
+      error.islamicContext = {
+        type: 'network',
+        message: "Connection issue - we'll keep trying, In Sha Allah",
+      };
+    } else if (error.response?.status >= 500) {
+      error.islamicContext = {
+        type: 'server',
+        message:
+          'Service temporarily unavailable - please try again shortly, In Sha Allah',
+      };
+    }
+
     return Promise.reject(error);
   }
 );

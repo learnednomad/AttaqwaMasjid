@@ -23,14 +23,14 @@ export const IMAMS = [
     title: 'Lead Imam',
     education: [
       'MA in Islamic Studies',
-      'Completed the memorization of the Qur\'an and recited it in completion at Masjid An-Nabawi',
+      "Completed the memorization of the Qur'an and recited it in completion at Masjid An-Nabawi",
       'Studied the Alimiyyah program with Shaykh Abdul Ghaffar from Georgia Islamic Institute',
     ],
     history: 'A former Imam and teacher at Masjid Darus-Salam in GA, USA',
     programs: [
       'Tafseer class (English & Bengali)',
-      'Qur\'an & Islamic Studies for Adults (English & Bengali)',
-      'Tahfeedhul Qur\'an teacher',
+      "Qur'an & Islamic Studies for Adults (English & Bengali)",
+      "Tahfeedhul Qur'an teacher",
     ],
     languages: ['Bengali', 'English'],
     phone: '678-896-9257',
@@ -41,15 +41,15 @@ export const IMAMS = [
     name: 'Imam Abdullah Khan',
     title: 'Assistant Imam',
     education: [
-      'BA in the Faculty of Shari\'ah from University of Madinah',
-      'MA in the Faculty of Qur\'an from University of Madinah',
-      'Completed the memorization of the Qur\'an from Masjid Miqat in Madinah and received Ijaazah from Masjid An-Nabawi',
+      "BA in the Faculty of Shari'ah from University of Madinah",
+      "MA in the Faculty of Qur'an from University of Madinah",
+      "Completed the memorization of the Qur'an from Masjid Miqat in Madinah and received Ijaazah from Masjid An-Nabawi",
     ],
-    history: 'He was the former Imaam of Masjid Al-\'Alawah in Madinah',
+    history: "He was the former Imaam of Masjid Al-'Alawah in Madinah",
     programs: [
       'Tafseer class (Arabic)',
-      'Shari\'ah & Aqeedah class (Arabic; online)',
-      'Tahfeedhul Qur\'an teacher',
+      "Shari'ah & Aqeedah class (Arabic; online)",
+      "Tahfeedhul Qur'an teacher",
       'Arabic language teacher',
     ],
     languages: ['Bengali', 'English', 'Arabic'],
@@ -60,22 +60,24 @@ export const PROGRAMS = {
   institute: [
     {
       id: 'tahfeedh',
-      name: 'Tahfeedhul Qur\'an',
-      description: 'The masjid has a full-time Qur\'an memorization class.',
+      name: "Tahfeedhul Qur'an",
+      description: "The masjid has a full-time Qur'an memorization class.",
       schedule: 'Full-time',
       active: true,
     },
     {
       id: 'weekend',
       name: 'Weekend Class',
-      description: 'The masjid has a daily weekend class program for the public school students focusing on Qur\'an & Islamic Studies.',
+      description:
+        "The masjid has a daily weekend class program for the public school students focusing on Qur'an & Islamic Studies.",
       schedule: 'Weekends',
       active: true,
     },
     {
       id: 'homeschool',
       name: 'Homeschooling',
-      description: 'The masjid\'s homeschool program for supporting the Tahfeedhul Qur\'an has temporarily closed. InshaAllah, we look forward to opening this class once again.',
+      description:
+        "The masjid's homeschool program for supporting the Tahfeedhul Qur'an has temporarily closed. InshaAllah, we look forward to opening this class once again.",
       schedule: 'Temporarily Closed',
       active: false,
     },
@@ -101,14 +103,14 @@ export const PROGRAMS = {
       brothers: [
         {
           id: 'adult-english',
-          name: 'English Qur\'an & Islamic Studies',
+          name: "English Qur'an & Islamic Studies",
           instructor: 'Imam Mohammad Islam',
           time: 'Sundays, 9:00 AM - 11:00 AM',
           language: ['English'],
         },
         {
           id: 'shariah-aqeedah',
-          name: 'Shari\'ah & Aqeedah',
+          name: "Shari'ah & Aqeedah",
           instructor: 'Imam Abdullah Khan',
           time: 'Contact for details',
           language: ['Arabic'],
@@ -117,14 +119,14 @@ export const PROGRAMS = {
       sisters: [
         {
           id: 'sisters-bengali',
-          name: 'Bengali Qur\'an & Islamic Studies',
+          name: "Bengali Qur'an & Islamic Studies",
           instructor: 'Ustadha Salina',
           time: 'Saturdays, Salatul Maghrib-Isha',
           language: ['Bengali'],
         },
         {
           id: 'sisters-tajweed',
-          name: 'Qur\'an and Tajweed',
+          name: "Qur'an and Tajweed",
           instructor: 'Nowrin',
           time: 'Contact for details',
           language: ['Bengali', 'English'],
@@ -151,7 +153,8 @@ export const SERVICES = [
   {
     id: 'funeral',
     name: 'Funeral & Burial',
-    description: 'Complete funeral and burial services at our Newton County facility',
+    description:
+      'Complete funeral and burial services at our Newton County facility',
     contact: 'Click for more information',
     link: '/funeral-service',
   },
@@ -186,7 +189,8 @@ export const RECENT_ANNOUNCEMENTS = [
     
     We are humbly requesting everyone to come in a group instead of individual cars due to limited parking space.
     Please follow the direction of our volunteer brothers for parking.`,
-    image: 'https://i0.wp.com/masjidattaqwaatlanta.org/images/Eid-ul-adha-2025.jpeg',
+    image:
+      'https://i0.wp.com/masjidattaqwaatlanta.org/images/Eid-ul-adha-2025.jpeg',
   },
   {
     id: 'eid-fitr-2025',
@@ -220,7 +224,8 @@ export const RECENT_ANNOUNCEMENTS = [
     - Daily brief tafseer and dua will start before maghrib
     - Community iftar will be served throughout the month of ramadan`,
     image: 'https://i0.wp.com/masjidattaqwaatlanta.org/images/ramadan2025.jpg',
-    attachment: 'https://masjidattaqwaatlanta.org/images/Ramadan-Chart-2025.pdf',
+    attachment:
+      'https://masjidattaqwaatlanta.org/images/Ramadan-Chart-2025.pdf',
   },
   {
     id: 'hifz-graduation-2025',
@@ -228,8 +233,10 @@ export const RECENT_ANNOUNCEMENTS = [
     date: '2025-01-15',
     type: 'event',
     priority: 'medium',
-    content: 'Annual Hifz graduation ceremony celebrating our students who have completed memorization of the Holy Quran.',
-    image: 'https://i0.wp.com/masjidattaqwaatlanta.org/images/hifz-graduation-2025.jpg',
+    content:
+      'Annual Hifz graduation ceremony celebrating our students who have completed memorization of the Holy Quran.',
+    image:
+      'https://i0.wp.com/masjidattaqwaatlanta.org/images/hifz-graduation-2025.jpg',
   },
 ];
 
@@ -237,7 +244,8 @@ export const DONATION_CAMPAIGNS = [
   {
     id: 'masjid-general',
     title: 'Masjid General Donation',
-    description: 'Support the daily operations and maintenance of Masjid At-Taqwa',
+    description:
+      'Support the daily operations and maintenance of Masjid At-Taqwa',
     type: 'masjid',
     targetAmount: 50000,
     currentAmount: 0,
@@ -246,7 +254,8 @@ export const DONATION_CAMPAIGNS = [
   {
     id: 'new-masjid',
     title: 'At-Taqwa New Masjid Construction',
-    description: 'Help us build a new, larger masjid to accommodate our growing community. Plans have been passed and we are currently in the initial phases.',
+    description:
+      'Help us build a new, larger masjid to accommodate our growing community. Plans have been passed and we are currently in the initial phases.',
     type: 'construction',
     targetAmount: 2000000,
     currentAmount: 0,
@@ -255,7 +264,8 @@ export const DONATION_CAMPAIGNS = [
   {
     id: 'newton-county',
     title: 'Newton County Project (Funeral)',
-    description: 'Support the development of our cemetery and funeral home facility for the Muslim community',
+    description:
+      'Support the development of our cemetery and funeral home facility for the Muslim community',
     type: 'funeral',
     targetAmount: 500000,
     currentAmount: 0,

@@ -1,32 +1,57 @@
 import React from 'react';
-import { View, ScrollView, RefreshControl, ActivityIndicator } from 'react-native';
-import { Text, FocusAwareStatusBar } from '@/components/ui';
-import { PrayerTimeCard } from '@/components/prayer-times/prayer-time-card';
-import type { PrayerTime } from '@/types';
+import {
+  ActivityIndicator,
+  RefreshControl,
+  ScrollView,
+  View,
+} from 'react-native';
+
 import { usePrayerTimes } from '@/api/prayer-times/use-prayer-times';
+import { PrayerTimeCard } from '@/components/prayer-times/prayer-time-card';
+import { FocusAwareStatusBar, Text } from '@/components/ui';
+import { IslamicErrorBoundary } from '@/components/islamic/IslamicErrorBoundary';
 import { PRAYER_TIMES } from '@/data/masjid-data';
 
 // Fallback data with real Masjid At-Taqwa times
 const fallbackPrayerTimes = {
   date: PRAYER_TIMES.date,
   hijriDate: PRAYER_TIMES.hijriDate,
-  prayers: PRAYER_TIMES.prayers.filter(prayer => prayer.name !== 'Sunrise').map(prayer => ({
-    name: prayer.name as 'Fajr' | 'Dhuhr' | 'Asr' | 'Maghrib' | 'Isha',
-    time: prayer.adhan,
-    adhan: prayer.adhan,
-    iqamah: prayer.iqamah || '+5 min',
-  })),
-  sunrise: PRAYER_TIMES.prayers.find(p => p.name === 'Sunrise')?.time || '6:53 AM',
-  sunset: PRAYER_TIMES.prayers.find(p => p.name === 'Maghrib')?.adhan || '8:37 PM',
+  prayers: PRAYER_TIMES.prayers
+    .filter((prayer) => prayer.name !== 'Sunrise')
+    .map((prayer) => ({
+      name: prayer.name as 'Fajr' | 'Dhuhr' | 'Asr' | 'Maghrib' | 'Isha',
+      time: prayer.adhan,
+      adhan: prayer.adhan,
+      iqamah: prayer.iqamah || '+5 min',
+    })),
+  sunrise:
+    PRAYER_TIMES.prayers.find((p) => p.name === 'Sunrise')?.time || '6:53 AM',
+  sunset:
+    PRAYER_TIMES.prayers.find((p) => p.name === 'Maghrib')?.adhan || '8:37 PM',
 };
 
 export default function PrayerTimesScreen() {
+  // Add null safety to prevent TypeError
   const queryResult = usePrayerTimes();
-  const { data: prayerTimesData, isLoading, refetch } = queryResult || {};
+
+  // Only destructure if queryResult exists
+  const {
+    data: prayerTimesData,
+    isLoading,
+    refetch,
+  } = queryResult || {
+    data: null,
+    isLoading: true,
+    refetch: () => Promise.resolve(),
+  };
+
   const [refreshing, setRefreshing] = React.useState(false);
   const [currentTime, setCurrentTime] = React.useState(new Date());
-  
+
   const prayerTimes = prayerTimesData || fallbackPrayerTimes;
+  
+  // Get additional context from enhanced hook
+  const { isOffline, isUsingFallback } = queryResult || { isOffline: false, isUsingFallback: false };
 
   // Update current time every minute
   React.useEffect(() => {
@@ -45,13 +70,14 @@ export default function PrayerTimesScreen() {
   // Determine next prayer
   const getNextPrayer = () => {
     const now = currentTime.getHours() * 60 + currentTime.getMinutes();
-    
+
     for (const prayer of prayerTimes.prayers) {
       const [time, period] = prayer.time.split(' ');
       const [hours, minutes] = time.split(':').map(Number);
-      const adjustedHours = period === 'PM' && hours !== 12 ? hours + 12 : hours;
+      const adjustedHours =
+        period === 'PM' && hours !== 12 ? hours + 12 : hours;
       const prayerMinutes = adjustedHours * 60 + minutes;
-      
+
       if (prayerMinutes > now) {
         return prayer.name;
       }
@@ -62,7 +88,7 @@ export default function PrayerTimesScreen() {
   const nextPrayer = getNextPrayer();
 
   return (
-    <>
+    <IslamicErrorBoundary fallbackMessage="Prayer times are temporarily unavailable. Using offline Islamic prayer schedule.">
       <FocusAwareStatusBar />
       <View className="flex-1 bg-white">
         <ScrollView
@@ -87,21 +113,30 @@ export default function PrayerTimesScreen() {
             <Text className="mt-1 text-base text-white/80">
               {prayerTimes.hijriDate}
             </Text>
+            
+            {/* Network Status Indicator */}
+            {isUsingFallback && (
+              <View className="mt-3 bg-orange-100 px-3 py-2 rounded-lg">
+                <Text className="text-orange-800 text-sm text-center">
+                  Using offline prayer times - verify with local mosque
+                </Text>
+              </View>
+            )}
           </View>
 
           {/* Prayer Times List */}
-          <View className="px-6 py-6">
+          <View className="p-6">
             {isLoading ? (
               <View className="flex-1 items-center justify-center py-20">
                 <ActivityIndicator size="large" color="#238548" />
               </View>
             ) : (
               prayerTimes.prayers.map((prayer) => (
-              <PrayerTimeCard
-                key={prayer.name}
-                prayer={prayer}
-                isNext={prayer.name === nextPrayer}
-              />
+                <PrayerTimeCard
+                  key={prayer.name}
+                  prayer={prayer}
+                  isNext={prayer.name === nextPrayer}
+                />
               ))
             )}
           </View>
@@ -155,6 +190,6 @@ export default function PrayerTimesScreen() {
           </View>
         </ScrollView>
       </View>
-    </>
+    </IslamicErrorBoundary>
   );
 }

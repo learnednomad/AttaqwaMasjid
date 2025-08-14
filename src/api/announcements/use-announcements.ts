@@ -1,6 +1,8 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { client } from '../common/client';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+
 import type { Announcement } from '@/types';
+
+import { client } from '../common/client';
 
 interface AnnouncementsResponse {
   announcements: Announcement[];
@@ -17,7 +19,9 @@ interface AnnouncementFilters {
 }
 
 // Fetch announcements with filters
-const fetchAnnouncements = async (filters?: AnnouncementFilters): Promise<AnnouncementsResponse> => {
+const fetchAnnouncements = async (
+  filters?: AnnouncementFilters
+): Promise<AnnouncementsResponse> => {
   const { data } = await client.get('/announcements', { params: filters });
   return {
     announcements: data.data,
@@ -34,13 +38,18 @@ const fetchAnnouncement = async (id: string): Promise<Announcement> => {
 };
 
 // Create announcement (admin only)
-const createAnnouncement = async (announcement: Omit<Announcement, 'id' | 'createdAt' | 'updatedAt'>): Promise<Announcement> => {
+const createAnnouncement = async (
+  announcement: Omit<Announcement, 'id' | 'createdAt' | 'updatedAt'>
+): Promise<Announcement> => {
   const { data } = await client.post('/announcements', announcement);
   return data.data; // API returns { data: {actual_data}, success: true }
 };
 
 // Update announcement (admin only)
-const updateAnnouncement = async ({ id, ...updates }: Partial<Announcement> & { id: string }): Promise<Announcement> => {
+const updateAnnouncement = async ({
+  id,
+  ...updates
+}: Partial<Announcement> & { id: string }): Promise<Announcement> => {
   const { data } = await client.put(`/announcements/${id}`, updates);
   return data.data; // API returns { data: {actual_data}, success: true }
 };
@@ -69,7 +78,7 @@ export const useAnnouncement = (id: string) => {
 
 export const useCreateAnnouncement = () => {
   const queryClient = useQueryClient();
-  
+
   return useMutation({
     mutationFn: createAnnouncement,
     onSuccess: () => {
@@ -80,7 +89,7 @@ export const useCreateAnnouncement = () => {
 
 export const useUpdateAnnouncement = () => {
   const queryClient = useQueryClient();
-  
+
   return useMutation({
     mutationFn: updateAnnouncement,
     onSuccess: (data) => {
@@ -92,7 +101,7 @@ export const useUpdateAnnouncement = () => {
 
 export const useDeleteAnnouncement = () => {
   const queryClient = useQueryClient();
-  
+
   return useMutation({
     mutationFn: deleteAnnouncement,
     onSuccess: () => {

@@ -1,7 +1,6 @@
-/* eslint-disable react/no-unstable-nested-components */
+import { Ionicons } from '@expo/vector-icons';
 import { Link, Redirect, SplashScreen, Tabs } from 'expo-router';
 import React, { useCallback, useEffect } from 'react';
-import { Ionicons } from '@expo/vector-icons';
 
 import { Pressable, Text } from '@/components/ui';
 import {

@@ -1,44 +1,54 @@
-import React from 'react';
-import { View, ScrollView, RefreshControl, Pressable } from 'react-native';
-import { Text, FocusAwareStatusBar } from '@/components/ui';
-import { AnnouncementCard } from '@/components/announcements/announcement-card';
 import { useRouter } from 'expo-router';
-import type { Announcement } from '@/types';
+import React from 'react';
+import { Pressable, RefreshControl, ScrollView, View } from 'react-native';
+
+import { AnnouncementCard } from '@/components/announcements/announcement-card';
+import { FocusAwareStatusBar, Text } from '@/components/ui';
 import { RECENT_ANNOUNCEMENTS } from '@/data/masjid-data';
+import type { Announcement } from '@/types';
 
 // Real Masjid At-Taqwa announcements
-const realAnnouncements: Announcement[] = RECENT_ANNOUNCEMENTS.map(announcement => ({
-  id: announcement.id,
-  title: announcement.title,
-  content: announcement.content,
-  type: announcement.type as 'urgent' | 'event' | 'general' | 'reminder',
-  priority: announcement.priority as 'high' | 'medium' | 'low',
-  author: 'Imam Mohammad Islam',
-  tags: announcement.type === 'eid' ? ['eid', 'prayer', 'celebration'] :
-        announcement.type === 'ramadan' ? ['ramadan', 'tarawee', 'iftar'] :
-        announcement.type === 'event' ? ['hifz', 'graduation', 'education'] :
-        ['general', 'community'],
-  createdAt: new Date(announcement.date).toISOString(),
-  updatedAt: new Date(announcement.date).toISOString(),
-  image: announcement.image,
-  attachment: announcement.attachment,
-}));
+const realAnnouncements: Announcement[] = RECENT_ANNOUNCEMENTS.map(
+  (announcement) => ({
+    id: announcement.id,
+    title: announcement.title,
+    content: announcement.content,
+    type: announcement.type as 'urgent' | 'event' | 'general' | 'reminder',
+    priority: announcement.priority as 'high' | 'medium' | 'low',
+    author: 'Imam Mohammad Islam',
+    tags:
+      announcement.type === 'eid'
+        ? ['eid', 'prayer', 'celebration']
+        : announcement.type === 'ramadan'
+          ? ['ramadan', 'tarawee', 'iftar']
+          : announcement.type === 'event'
+            ? ['hifz', 'graduation', 'education']
+            : ['general', 'community'],
+    createdAt: new Date(announcement.date).toISOString(),
+    updatedAt: new Date(announcement.date).toISOString(),
+    image: announcement.image,
+    attachment: announcement.attachment,
+  })
+);
 
 export default function AnnouncementsScreen() {
   const router = useRouter();
   const [refreshing, setRefreshing] = React.useState(false);
-  const [filter, setFilter] = React.useState<'all' | 'urgent' | 'event' | 'general' | 'reminder'>('all');
+  const [filter, setFilter] = React.useState<
+    'all' | 'urgent' | 'event' | 'general' | 'reminder'
+  >('all');
 
   const onRefresh = React.useCallback(async () => {
     setRefreshing(true);
     // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    await new Promise((resolve) => setTimeout(resolve, 1000));
     setRefreshing(false);
   }, []);
 
-  const filteredAnnouncements = filter === 'all' 
-    ? realAnnouncements 
-    : realAnnouncements.filter(a => a.type === filter);
+  const filteredAnnouncements =
+    filter === 'all'
+      ? realAnnouncements
+      : realAnnouncements.filter((a) => a.type === filter);
 
   const handleAnnouncementPress = (announcement: Announcement) => {
     // Navigate to announcement detail
@@ -56,10 +66,8 @@ export default function AnnouncementsScreen() {
           }
         >
           {/* Header */}
-          <View className="bg-primary-500 px-6 pb-6 pt-6">
-            <Text className="text-2xl font-bold text-white">
-              Announcements
-            </Text>
+          <View className="bg-primary-500 p-6">
+            <Text className="text-2xl font-bold text-white">Announcements</Text>
             <Text className="mt-1 text-base text-white/80">
               Stay updated with the latest news
             </Text>
@@ -76,9 +84,7 @@ export default function AnnouncementsScreen() {
                 key={type}
                 onPress={() => setFilter(type as any)}
                 className={`mr-3 rounded-full px-4 py-2 ${
-                  filter === type
-                    ? 'bg-primary-500'
-                    : 'bg-neutral-100'
+                  filter === type ? 'bg-primary-500' : 'bg-neutral-100'
                 }`}
               >
                 <Text

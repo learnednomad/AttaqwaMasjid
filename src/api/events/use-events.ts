@@ -1,6 +1,8 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { client } from '../common/client';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+
 import type { Event } from '@/types';
+
+import { client } from '../common/client';
 
 interface EventsResponse {
   events: Event[];
@@ -10,7 +12,13 @@ interface EventsResponse {
 }
 
 interface EventFilters {
-  type?: 'prayer' | 'lecture' | 'community' | 'fundraiser' | 'youth' | 'sisters';
+  type?:
+    | 'prayer'
+    | 'lecture'
+    | 'community'
+    | 'fundraiser'
+    | 'youth'
+    | 'sisters';
   upcoming?: boolean;
   page?: number;
   limit?: number;
@@ -34,13 +42,18 @@ const fetchEvent = async (id: string): Promise<Event> => {
 };
 
 // Create event (admin only)
-const createEvent = async (event: Omit<Event, 'id' | 'createdAt' | 'updatedAt'>): Promise<Event> => {
+const createEvent = async (
+  event: Omit<Event, 'id' | 'createdAt' | 'updatedAt'>
+): Promise<Event> => {
   const { data } = await client.post('/events', event);
   return data.data; // API returns { data: {actual_data}, success: true }
 };
 
 // Update event (admin only)
-const updateEvent = async ({ id, ...updates }: Partial<Event> & { id: string }): Promise<Event> => {
+const updateEvent = async ({
+  id,
+  ...updates
+}: Partial<Event> & { id: string }): Promise<Event> => {
   const { data } = await client.put(`/events/${id}`, updates);
   return data.data; // API returns { data: {actual_data}, success: true }
 };
@@ -51,13 +64,17 @@ const deleteEvent = async (id: string): Promise<void> => {
 };
 
 // Register for event
-const registerForEvent = async (eventId: string): Promise<{ success: boolean; message: string }> => {
+const registerForEvent = async (
+  eventId: string
+): Promise<{ success: boolean; message: string }> => {
   const { data } = await client.post(`/events/${eventId}/register`);
   return data.data; // API returns { data: {actual_data}, success: true }
 };
 
 // Cancel registration
-const cancelRegistration = async (eventId: string): Promise<{ success: boolean; message: string }> => {
+const cancelRegistration = async (
+  eventId: string
+): Promise<{ success: boolean; message: string }> => {
   const { data } = await client.delete(`/events/${eventId}/register`);
   return data.data; // API returns { data: {actual_data}, success: true }
 };
@@ -81,7 +98,7 @@ export const useEvent = (id: string) => {
 
 export const useCreateEvent = () => {
   const queryClient = useQueryClient();
-  
+
   return useMutation({
     mutationFn: createEvent,
     onSuccess: () => {
@@ -92,7 +109,7 @@ export const useCreateEvent = () => {
 
 export const useUpdateEvent = () => {
   const queryClient = useQueryClient();
-  
+
   return useMutation({
     mutationFn: updateEvent,
     onSuccess: (data) => {
@@ -104,7 +121,7 @@ export const useUpdateEvent = () => {
 
 export const useDeleteEvent = () => {
   const queryClient = useQueryClient();
-  
+
   return useMutation({
     mutationFn: deleteEvent,
     onSuccess: () => {
@@ -115,7 +132,7 @@ export const useDeleteEvent = () => {
 
 export const useRegisterForEvent = () => {
   const queryClient = useQueryClient();
-  
+
   return useMutation({
     mutationFn: registerForEvent,
     onSuccess: (_, eventId) => {
@@ -127,7 +144,7 @@ export const useRegisterForEvent = () => {
 
 export const useCancelRegistration = () => {
   const queryClient = useQueryClient();
-  
+
   return useMutation({
     mutationFn: cancelRegistration,
     onSuccess: (_, eventId) => {

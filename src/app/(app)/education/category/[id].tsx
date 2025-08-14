@@ -1,8 +1,9 @@
-import React, { useState, useMemo } from 'react';
-import { View, ScrollView, Pressable } from 'react-native';
-import { Text, FocusAwareStatusBar } from '@/components/ui';
-import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import React, { useMemo, useState } from 'react';
+import { Pressable, ScrollView, View } from 'react-native';
+
+import { FocusAwareStatusBar, Text } from '@/components/ui';
 import type { EducationalContent } from '@/types';
 
 // Mock data - Replace with actual API call
@@ -130,11 +131,16 @@ const CONTENT_TYPES = ['all', 'article', 'video', 'audio', 'quiz'];
 
 export default function CategoryScreen() {
   const router = useRouter();
-  const { id, ageTier } = useLocalSearchParams<{ id: string; ageTier: string }>();
-  
+  const { id, ageTier } = useLocalSearchParams<{
+    id: string;
+    ageTier: string;
+  }>();
+
   const [selectedDifficulty, setSelectedDifficulty] = useState('all');
   const [selectedType, setSelectedType] = useState('all');
-  const [sortBy, setSortBy] = useState<'recent' | 'duration' | 'difficulty'>('recent');
+  const [sortBy, setSortBy] = useState<'recent' | 'duration' | 'difficulty'>(
+    'recent'
+  );
 
   const categoryInfo = CATEGORY_INFO[id as keyof typeof CATEGORY_INFO];
 
@@ -142,16 +148,25 @@ export default function CategoryScreen() {
     let filtered = MOCK_CONTENT.filter((content) => {
       // Filter by category
       if (content.category !== id) return false;
-      
+
       // Filter by age tier
-      if (ageTier !== 'all' && content.ageTier !== 'all' && content.ageTier !== ageTier) return false;
-      
+      if (
+        ageTier !== 'all' &&
+        content.ageTier !== 'all' &&
+        content.ageTier !== ageTier
+      )
+        return false;
+
       // Filter by difficulty
-      if (selectedDifficulty !== 'all' && content.difficulty !== selectedDifficulty) return false;
-      
+      if (
+        selectedDifficulty !== 'all' &&
+        content.difficulty !== selectedDifficulty
+      )
+        return false;
+
       // Filter by type
       if (selectedType !== 'all' && content.type !== selectedType) return false;
-      
+
       return true;
     });
 
@@ -165,7 +180,9 @@ export default function CategoryScreen() {
           return difficultyOrder[a.difficulty] - difficultyOrder[b.difficulty];
         case 'recent':
         default:
-          return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+          return (
+            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+          );
       }
     });
 
@@ -205,7 +222,9 @@ export default function CategoryScreen() {
   if (!categoryInfo) {
     return (
       <View className="flex-1 items-center justify-center bg-white">
-        <Text className="text-center text-charcoal-500">Category not found</Text>
+        <Text className="text-center text-charcoal-500">
+          Category not found
+        </Text>
       </View>
     );
   }
@@ -216,7 +235,7 @@ export default function CategoryScreen() {
       <ScrollView className="flex-1 bg-white">
         {/* Header */}
         <View className={`px-6 pb-8 pt-6 ${categoryInfo.color}`}>
-          <Pressable 
+          <Pressable
             onPress={() => router.back()}
             className="mb-4 self-start rounded-full bg-white/20 p-2"
           >
@@ -239,7 +258,7 @@ export default function CategoryScreen() {
         </View>
 
         {/* Filters */}
-        <View className="-mt-4 mx-6 mb-6 rounded-xl bg-white p-4 shadow-lg">
+        <View className="mx-6 -mt-4 mb-6 rounded-xl bg-white p-4 shadow-lg">
           {/* Difficulty Filter */}
           <View className="mb-4">
             <Text className="mb-2 text-sm font-medium text-charcoal-600">
@@ -264,7 +283,10 @@ export default function CategoryScreen() {
                           : 'text-charcoal-600'
                       }`}
                     >
-                      {difficulty === 'all' ? 'All Levels' : difficulty.charAt(0).toUpperCase() + difficulty.slice(1)}
+                      {difficulty === 'all'
+                        ? 'All Levels'
+                        : difficulty.charAt(0).toUpperCase() +
+                          difficulty.slice(1)}
                     </Text>
                   </Pressable>
                 ))}
@@ -303,7 +325,9 @@ export default function CategoryScreen() {
                           : 'text-charcoal-600'
                       }`}
                     >
-                      {type === 'all' ? 'All Types' : type.charAt(0).toUpperCase() + type.slice(1)}
+                      {type === 'all'
+                        ? 'All Types'
+                        : type.charAt(0).toUpperCase() + type.slice(1)}
                     </Text>
                   </Pressable>
                 ))}
@@ -326,9 +350,7 @@ export default function CategoryScreen() {
                   key={option.key}
                   onPress={() => setSortBy(option.key as any)}
                   className={`rounded-full px-3 py-1 ${
-                    sortBy === option.key
-                      ? 'bg-primary-100'
-                      : 'bg-neutral-100'
+                    sortBy === option.key ? 'bg-primary-100' : 'bg-neutral-100'
                   }`}
                 >
                   <Text
@@ -364,7 +386,7 @@ export default function CategoryScreen() {
                 <Pressable
                   key={content.id}
                   onPress={() => handleContentPress(content.id)}
-                  className="rounded-xl bg-white border border-neutral-200 p-4"
+                  className="rounded-xl border border-neutral-200 bg-white p-4"
                 >
                   <View className="mb-3 flex-row items-center justify-between">
                     <View className="flex-row items-center">
@@ -377,7 +399,9 @@ export default function CategoryScreen() {
                         {content.type.toUpperCase()}
                       </Text>
                     </View>
-                    <View className={`rounded-full px-2 py-0.5 ${getDifficultyColor(content.difficulty)}`}>
+                    <View
+                      className={`rounded-full px-2 py-0.5 ${getDifficultyColor(content.difficulty)}`}
+                    >
                       <Text className="text-xs font-medium">
                         {content.difficulty}
                       </Text>
@@ -396,7 +420,7 @@ export default function CategoryScreen() {
                       <Text className="text-xs text-charcoal-500">
                         By {content.author}
                       </Text>
-                      <View className="mx-2 h-1 w-1 rounded-full bg-charcoal-300" />
+                      <View className="mx-2 size-1 rounded-full bg-charcoal-300" />
                       <Text className="text-xs text-charcoal-500">
                         {content.duration} min
                       </Text>

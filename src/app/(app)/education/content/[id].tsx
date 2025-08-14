@@ -1,10 +1,18 @@
-import React, { useState, useRef, useCallback } from 'react';
-import { View, ScrollView, Pressable, Dimensions, Alert, RefreshControl } from 'react-native';
-import { Text, FocusAwareStatusBar } from '@/components/ui';
-import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import React, { useCallback, useRef, useState } from 'react';
+import {
+  Alert,
+  Dimensions,
+  Pressable,
+  RefreshControl,
+  ScrollView,
+  View,
+} from 'react-native';
+
 import { useEducationalContentById } from '@/api/education/use-educational-content';
-import type { EducationalContent, Quiz, QuizQuestion } from '@/types';
+import { FocusAwareStatusBar, Text } from '@/components/ui';
+import type { EducationalContent } from '@/types';
 
 // Mock data fallback
 const MOCK_CONTENT: Record<string, EducationalContent> = {
@@ -44,29 +52,37 @@ The pilgrimage to Mecca that every Muslim should perform at least once if able.`
         {
           id: 'q1',
           question: 'What is the first pillar of Islam?',
-          options: ['Shahada (Declaration of Faith)', 'Salah (Prayer)', 'Zakat (Charity)', 'Hajj (Pilgrimage)'],
+          options: [
+            'Shahada (Declaration of Faith)',
+            'Salah (Prayer)',
+            'Zakat (Charity)',
+            'Hajj (Pilgrimage)',
+          ],
           correctAnswer: 0,
-          explanation: 'The Shahada is the declaration of faith and the first pillar of Islam.'
+          explanation:
+            'The Shahada is the declaration of faith and the first pillar of Islam.',
         },
         {
-          id: 'q2', 
+          id: 'q2',
           question: 'How many daily prayers are required in Islam?',
           options: ['Three', 'Four', 'Five', 'Six'],
           correctAnswer: 2,
-          explanation: 'Muslims perform five daily prayers: Fajr, Dhuhr, Asr, Maghrib, and Isha.'
+          explanation:
+            'Muslims perform five daily prayers: Fajr, Dhuhr, Asr, Maghrib, and Isha.',
         },
         {
           id: 'q3',
           question: 'Where do Muslims make pilgrimage to?',
           options: ['Jerusalem', 'Medina', 'Mecca', 'Cairo'],
           correctAnswer: 2,
-          explanation: 'Muslims make pilgrimage (Hajj) to Mecca, the holy city in Saudi Arabia.'
-        }
+          explanation:
+            'Muslims make pilgrimage (Hajj) to Mecca, the holy city in Saudi Arabia.',
+        },
       ],
       passingScore: 70,
       timeLimit: 10,
-    }
-  }
+    },
+  },
 };
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
@@ -75,7 +91,7 @@ export default function ContentScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
   const scrollViewRef = useRef<ScrollView>(null);
-  
+
   // All useState hooks
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [showQuiz, setShowQuiz] = useState(false);
@@ -87,7 +103,12 @@ export default function ContentScreen() {
   const [refreshing, setRefreshing] = useState(false);
 
   // API hook - always called
-  const { data: content, isLoading, error, refetch } = useEducationalContentById({ id: id! });
+  const {
+    data: content,
+    isLoading,
+    error,
+    refetch,
+  } = useEducationalContentById({ id: id! });
 
   // All useCallback hooks
   const onRefresh = useCallback(async () => {
@@ -110,7 +131,10 @@ export default function ContentScreen() {
   };
 
   const handleShare = () => {
-    Alert.alert('Share Content', 'Sharing functionality will be implemented here');
+    Alert.alert(
+      'Share Content',
+      'Sharing functionality will be implemented here'
+    );
   };
 
   const handleStartQuiz = () => {
@@ -130,7 +154,10 @@ export default function ContentScreen() {
   };
 
   const handleNextQuestion = () => {
-    if (finalContent?.quiz && currentQuestionIndex < finalContent.quiz.questions.length - 1) {
+    if (
+      finalContent?.quiz &&
+      currentQuestionIndex < finalContent.quiz.questions.length - 1
+    ) {
       setCurrentQuestionIndex(currentQuestionIndex + 1);
     } else {
       completeQuiz();
@@ -147,14 +174,17 @@ export default function ContentScreen() {
       }
     });
 
-    const score = Math.round((correctAnswers / finalContent.quiz.questions.length) * 100);
+    const score = Math.round(
+      (correctAnswers / finalContent.quiz.questions.length) * 100
+    );
     setQuizScore(score);
     setQuizCompleted(true);
   };
 
   const handleScrollProgress = (event: any) => {
     const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
-    const progress = (contentOffset.y / (contentSize.height - layoutMeasurement.height)) * 100;
+    const progress =
+      (contentOffset.y / (contentSize.height - layoutMeasurement.height)) * 100;
     setReadingProgress(Math.min(100, Math.max(0, progress)));
   };
 
@@ -188,7 +218,9 @@ export default function ContentScreen() {
   if (isLoading) {
     return (
       <View className="flex-1 items-center justify-center bg-white">
-        <Text className="text-center text-islamic-green-600">Loading Islamic content...</Text>
+        <Text className="text-islamic-green-600 text-center">
+          Loading Islamic content...
+        </Text>
       </View>
     );
   }
@@ -198,19 +230,21 @@ export default function ContentScreen() {
       <View className="flex-1 items-center justify-center bg-white">
         <View className="items-center p-6">
           <Ionicons name="document-outline" size={48} color="#9CA3AF" />
-          <Text className="text-center text-charcoal-500 mt-4 text-lg font-medium">
+          <Text className="mt-4 text-center text-lg font-medium text-charcoal-500">
             Content not found
           </Text>
-          <Text className="text-center text-xs text-charcoal-400 mt-2">
-            {error ? 'Check your internet connection and try again' : 'This content may have been moved or deleted'}
+          <Text className="mt-2 text-center text-xs text-charcoal-400">
+            {error
+              ? 'Check your internet connection and try again'
+              : 'This content may have been moved or deleted'}
           </Text>
           <Pressable
             onPress={() => router.back()}
-            className="mt-4 bg-primary-500 rounded-lg px-6 py-3"
+            className="mt-4 rounded-lg bg-primary-500 px-6 py-3"
             accessibilityRole="button"
             accessibilityLabel="Go back"
           >
-            <Text className="text-white font-medium">Go Back</Text>
+            <Text className="font-medium text-white">Go Back</Text>
           </Pressable>
         </View>
       </View>
@@ -223,13 +257,13 @@ export default function ContentScreen() {
       <FocusAwareStatusBar />
       <View className="flex-1 bg-neutral-50">
         {/* Progress bar */}
-        <View className="absolute top-0 left-0 right-0 z-10 h-1 bg-neutral-200">
-          <View 
+        <View className="absolute inset-x-0 top-0 z-10 h-1 bg-neutral-200">
+          <View
             className="h-1 bg-primary-500 transition-all duration-300"
-            style={{ width: `${readingProgress}%` }} 
+            style={{ width: `${readingProgress}%` }}
           />
         </View>
-        
+
         {/* Header */}
         <View className="bg-primary-500 px-6 pb-6 pt-12">
           <View className="flex-row items-center justify-between">
@@ -254,7 +288,9 @@ export default function ContentScreen() {
                 onPress={handleBookmark}
                 className="rounded-full bg-white/20 p-2"
                 accessibilityRole="button"
-                accessibilityLabel={isBookmarked ? "Remove bookmark" : "Add bookmark"}
+                accessibilityLabel={
+                  isBookmarked ? 'Remove bookmark' : 'Add bookmark'
+                }
               >
                 <Ionicons
                   name={isBookmarked ? 'bookmark' : 'bookmark-outline'}
@@ -266,14 +302,14 @@ export default function ContentScreen() {
           </View>
         </View>
 
-        <ScrollView 
+        <ScrollView
           ref={scrollViewRef}
           className="flex-1"
           onScroll={handleScrollProgress}
           scrollEventThrottle={16}
           refreshControl={
-            <RefreshControl 
-              refreshing={refreshing} 
+            <RefreshControl
+              refreshing={refreshing}
               onRefresh={onRefresh}
               colors={['#238548']}
               tintColor="#238548"
@@ -281,7 +317,7 @@ export default function ContentScreen() {
           }
         >
           {/* Content Header */}
-          <View className="-mt-4 mx-6 mb-6 rounded-xl bg-white p-6 shadow-lg">
+          <View className="mx-6 -mt-4 mb-6 rounded-xl bg-white p-6 shadow-lg">
             <Text className="mb-3 text-2xl font-bold text-charcoal-900">
               {finalContent.title}
             </Text>
@@ -294,7 +330,8 @@ export default function ContentScreen() {
                 By {finalContent.author || 'Education Admin'}
               </Text>
               <Text className="text-sm text-charcoal-500">
-                {finalContent.estimatedDuration || finalContent.duration} min read
+                {finalContent.estimatedDuration || finalContent.duration} min
+                read
               </Text>
             </View>
           </View>

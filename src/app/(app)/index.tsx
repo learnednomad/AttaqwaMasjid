@@ -1,11 +1,12 @@
-import React, { useMemo } from 'react';
-import { View, ScrollView, Pressable } from 'react-native';
-import { Text, FocusAwareStatusBar } from '@/components/ui';
-import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { usePrayerTimes } from '@/api/prayer-times/use-prayer-times';
+import { useRouter } from 'expo-router';
+import React, { useMemo } from 'react';
+import { Pressable, ScrollView, View } from 'react-native';
+
 import { useAnnouncements } from '@/api/announcements/use-announcements';
 import { useEvents } from '@/api/events/use-events';
+import { usePrayerTimes } from '@/api/prayer-times/use-prayer-times';
+import { FocusAwareStatusBar, Text } from '@/components/ui';
 import type { PrayerTime } from '@/types';
 
 const getTimeUntilPrayer = (prayerTime: string) => {
@@ -13,23 +14,23 @@ const getTimeUntilPrayer = (prayerTime: string) => {
   const now = new Date();
   const [time, period] = prayerTime.split(' ');
   const [hours, minutes] = time.split(':').map(Number);
-  
+
   const prayerDate = new Date();
   let prayerHours = hours;
   if (period === 'PM' && hours !== 12) prayerHours += 12;
   if (period === 'AM' && hours === 12) prayerHours = 0;
-  
+
   prayerDate.setHours(prayerHours, minutes, 0, 0);
-  
+
   // If prayer time has passed, it's for tomorrow
   if (prayerDate < now) {
     prayerDate.setDate(prayerDate.getDate() + 1);
   }
-  
+
   const diffMs = prayerDate.getTime() - now.getTime();
   const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
   const diffMins = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
-  
+
   if (diffHours > 0) {
     return `${diffHours} hour${diffHours > 1 ? 's' : ''} ${diffMins} minute${diffMins !== 1 ? 's' : ''}`;
   }
@@ -39,33 +40,37 @@ const getTimeUntilPrayer = (prayerTime: string) => {
 const findNextPrayer = (prayers: PrayerTime[]): PrayerTime | null => {
   const now = new Date();
   const currentTime = now.getHours() * 60 + now.getMinutes();
-  
+
   for (const prayer of prayers) {
     const [time, period] = prayer.time.split(' ');
     const [hours, minutes] = time.split(':').map(Number);
     let prayerHours = hours;
     if (period === 'PM' && hours !== 12) prayerHours += 12;
     if (period === 'AM' && hours === 12) prayerHours = 0;
-    
+
     const prayerTime = prayerHours * 60 + minutes;
-    
+
     if (prayerTime > currentTime) {
       return prayer;
     }
   }
-  
+
   // If no prayer today, return first prayer (for tomorrow)
   return prayers[0] || null;
 };
 
 export default function HomeScreen() {
   const router = useRouter();
-  
+
   // Fetch data from APIs
   const { data: prayerData, isLoading: prayerLoading } = usePrayerTimes();
-  const { data: announcementsData, isLoading: announcementsLoading } = useAnnouncements({ limit: 3 });
-  const { data: eventsData, isLoading: eventsLoading } = useEvents({ upcoming: true, limit: 3 });
-  
+  const { data: announcementsData, isLoading: announcementsLoading } =
+    useAnnouncements({ limit: 3 });
+  const { data: eventsData, isLoading: eventsLoading } = useEvents({
+    upcoming: true,
+    limit: 3,
+  });
+
   // Calculate next prayer
   const nextPrayer = useMemo(() => {
     if (!prayerData?.prayers) return null;
@@ -113,14 +118,15 @@ export default function HomeScreen() {
     const now = new Date();
     const diffTime = date.getTime() - now.getTime();
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    
+
     if (diffDays === 0) return 'Today';
     if (diffDays === 1) return 'Tomorrow';
-    if (diffDays < 7) return date.toLocaleDateString('en-US', { weekday: 'long' });
-    return date.toLocaleDateString('en-US', { 
-      weekday: 'long', 
-      month: 'short', 
-      day: 'numeric' 
+    if (diffDays < 7)
+      return date.toLocaleDateString('en-US', { weekday: 'long' });
+    return date.toLocaleDateString('en-US', {
+      weekday: 'long',
+      month: 'short',
+      day: 'numeric',
     });
   };
 
@@ -129,13 +135,13 @@ export default function HomeScreen() {
     const now = new Date();
     const diffTime = now.getTime() - date.getTime();
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    
+
     if (diffDays === 0) return 'Today';
     if (diffDays === 1) return 'Yesterday';
     if (diffDays < 7) return `${diffDays} days ago`;
-    return date.toLocaleDateString('en-US', { 
-      month: 'short', 
-      day: 'numeric' 
+    return date.toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
     });
   };
 
@@ -152,15 +158,19 @@ export default function HomeScreen() {
         </View>
 
         {/* Next Prayer Card */}
-        <View className="-mt-4 mx-6 mb-6 rounded-xl bg-white p-4 shadow-lg">
+        <View className="mx-6 -mt-4 mb-6 rounded-xl bg-white p-4 shadow-lg">
           {prayerLoading ? (
             <View className="py-8">
-              <Text className="text-center text-charcoal-500">Loading prayer times...</Text>
+              <Text className="text-center text-charcoal-500">
+                Loading prayer times...
+              </Text>
             </View>
           ) : nextPrayer ? (
             <>
               <View className="mb-2 flex-row items-center justify-between">
-                <Text className="text-sm font-medium text-charcoal-600">Next Prayer</Text>
+                <Text className="text-sm font-medium text-charcoal-600">
+                  Next Prayer
+                </Text>
                 <Text className="text-xs text-primary-600">
                   {getTimeUntilPrayer(nextPrayer.time)}
                 </Text>
@@ -170,7 +180,9 @@ export default function HomeScreen() {
                   <Text className="text-2xl font-bold text-charcoal-900">
                     {nextPrayer.name}
                   </Text>
-                  <Text className="text-lg text-charcoal-700">{nextPrayer.time}</Text>
+                  <Text className="text-lg text-charcoal-700">
+                    {nextPrayer.time}
+                  </Text>
                 </View>
                 <Pressable
                   onPress={() => router.push('/prayer-times')}
@@ -182,7 +194,9 @@ export default function HomeScreen() {
             </>
           ) : (
             <View className="py-8">
-              <Text className="text-center text-charcoal-500">Unable to load prayer times</Text>
+              <Text className="text-center text-charcoal-500">
+                Unable to load prayer times
+              </Text>
             </View>
           )}
         </View>
@@ -226,7 +240,9 @@ export default function HomeScreen() {
             </Pressable>
           </View>
           {eventsLoading ? (
-            <Text className="text-center text-charcoal-500 py-4">Loading events...</Text>
+            <Text className="py-4 text-center text-charcoal-500">
+              Loading events...
+            </Text>
           ) : eventsData?.events?.length ? (
             eventsData.events.slice(0, 3).map((event) => (
               <Pressable
@@ -240,7 +256,12 @@ export default function HomeScreen() {
                       {event.title}
                     </Text>
                     <Text className="mt-1 text-xs text-charcoal-600">
-                      {formatEventDate(event.startTime)} at {new Date(event.startTime).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true })}
+                      {formatEventDate(event.startTime)} at{' '}
+                      {new Date(event.startTime).toLocaleTimeString('en-US', {
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        hour12: true,
+                      })}
                     </Text>
                   </View>
                   <Ionicons name="chevron-forward" size={20} color="#737373" />
@@ -248,7 +269,9 @@ export default function HomeScreen() {
               </Pressable>
             ))
           ) : (
-            <Text className="text-center text-charcoal-500 py-4">No upcoming events</Text>
+            <Text className="py-4 text-center text-charcoal-500">
+              No upcoming events
+            </Text>
           )}
         </View>
 
@@ -263,7 +286,9 @@ export default function HomeScreen() {
             </Pressable>
           </View>
           {announcementsLoading ? (
-            <Text className="text-center text-charcoal-500 py-4">Loading announcements...</Text>
+            <Text className="py-4 text-center text-charcoal-500">
+              Loading announcements...
+            </Text>
           ) : announcementsData?.announcements?.length ? (
             announcementsData.announcements.slice(0, 3).map((announcement) => (
               <Pressable
@@ -304,7 +329,9 @@ export default function HomeScreen() {
               </Pressable>
             ))
           ) : (
-            <Text className="text-center text-charcoal-500 py-4">No announcements</Text>
+            <Text className="py-4 text-center text-charcoal-500">
+              No announcements
+            </Text>
           )}
         </View>
 
@@ -314,7 +341,8 @@ export default function HomeScreen() {
             Support Your Masjid
           </Text>
           <Text className="mb-4 text-sm text-white/90">
-            Your donations help us maintain the masjid and serve the community better.
+            Your donations help us maintain the masjid and serve the community
+            better.
           </Text>
           <Pressable
             onPress={() => router.push('/donations')}
