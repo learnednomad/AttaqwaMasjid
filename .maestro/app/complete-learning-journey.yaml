@@ -1,0 +1,102 @@
+appId: ${APP_ID}
+env:
+  API_URL: 'http://localhost:3001/api'
+tags: [education, journey, complete-flow, islamic]
+---
+- launchApp
+- runFlow: ../utils/onboarding-and-login.yaml
+
+# Start Islamic Learning Journey
+- tapOn: 'Education'
+- assertVisible: 'Islamic Education'
+
+# Step 1: Begin with Basic Islamic Knowledge
+- tapOn: 'Children' # Start with foundational content
+- scrollUntil:
+    visible: 'Five Pillars of Islam'
+    direction: DOWN
+- tapOn: 'Five Pillars of Islam'
+
+# Step 2: Study Islamic Fundamentals
+- assertVisible: 'fundamental pillars that form the foundation'
+- scrollUntil:
+    visible: 'Shahada (Declaration of Faith)'
+    direction: DOWN
+- assertVisible: 'لا إله إلا الله محمد رسول الله'
+- assertVisible: 'La ilaha illa Allah, Muhammad rasul Allah'
+
+# Step 3: Continue Learning About Prayer
+- scrollUntil:
+    visible: 'Salah (Prayer)'
+    direction: DOWN
+- assertVisible: 'five daily prayers'
+- assertVisible: 'Fajr (Dawn)'
+- assertVisible: 'Dhuhr (Midday)'
+
+# Step 4: Learn About Charity (Zakat)
+- scrollUntil:
+    visible: 'Zakat (Charity)'
+    direction: DOWN
+- assertVisible: 'portion of one\'s wealth'
+
+# Step 5: Test Knowledge with Quiz
+- scrollUntil:
+    visible: 'Quiz Available'
+    direction: DOWN
+- tapOn: 'Quiz Available'
+- assertVisible: 'Quiz: Five Pillars of Islam'
+
+# Complete Quiz Successfully
+- assertVisible: 'Question 1'
+- tapOn: 'Shahada'
+- tapOn: 'Next Question'
+- assertVisible: 'Question 2'
+- tapOn: 'Five'
+- tapOn: 'Next Question'
+- assertVisible: 'Question 3'
+- tapOn: 'Mecca'
+- tapOn: 'Complete Quiz'
+
+# Verify Learning Achievement
+- assertVisible: 'Congratulations!'
+- assertVisible: 'May Allah increase you in knowledge'
+- tapOn: 'Back to Lesson'
+
+# Step 6: Progress to Advanced Content
+- tapOn:
+    id: 'back-button'
+- assertVisible: 'Islamic Education'
+- tapOn: 'Youth' # Progress to more advanced content
+- scrollUntil:
+    visible: 'Prayer (Salah) Fundamentals'
+    direction: DOWN
+- tapOn: 'Prayer (Salah) Fundamentals'
+
+# Step 7: Learn Practical Worship
+- assertVisible: 'direct connection between the worshipper and Allah'
+- scrollUntil:
+    visible: 'Wudu (Ablution)'
+    direction: DOWN
+- assertVisible: 'Washing hands'
+- assertVisible: 'Washing face'
+
+# Test Prayer Movement Instructions
+- scrollUntil:
+    visible: 'Prayer Movements'
+    direction: DOWN
+- assertVisible: 'Takbir'
+- assertVisible: 'Allahu Akbar'
+- assertVisible: 'Qiyam'
+- assertVisible: 'Al-Fatiha'
+
+# Step 8: Complete Learning Session
+- scrollUntil:
+    visible: 'اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي'
+    direction: DOWN
+- assertVisible: 'O Allah, benefit me with what You have taught me'
+
+# Return to Education Hub
+- tapOn:
+    id: 'back-button'
+- assertVisible: 'Islamic Education'
+- assertVisible: 'Featured Lessons'

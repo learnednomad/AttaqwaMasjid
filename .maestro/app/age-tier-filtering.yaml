@@ -1,0 +1,59 @@
+appId: ${APP_ID}
+env:
+  API_URL: 'http://localhost:3001/api'
+tags: [education, filtering, age-appropriate]
+---
+- launchApp
+- runFlow: ../utils/onboarding-and-login.yaml
+
+# Navigate to Education
+- tapOn: 'Education'
+- assertVisible: 'Islamic Education'
+
+# Test Children Age Tier
+- tapOn: 'Children'
+- assertVisible: 'Children'
+- scrollUntil:
+    visible: 'Introduction to Quran'
+    direction: DOWN
+- assertVisible: 'Introduction to Quran'
+- assertVisible: 'Stories of Prophet Ibrahim'
+
+# Test Youth Age Tier
+- tapOn: 'Youth'
+- assertVisible: 'Youth'
+- scrollUntil:
+    visible: 'Five Pillars of Islam'
+    direction: DOWN
+- assertVisible: 'Five Pillars of Islam'
+
+# Test All Ages Content
+- tapOn: 'All Ages'
+- assertVisible: 'All Ages'
+- scrollUntil:
+    visible: 'Prayer (Salah) Fundamentals'
+    direction: DOWN
+- assertVisible: 'Prayer (Salah) Fundamentals'
+
+# Test Adults Content (if available)
+- tapOn: 'Adults'
+- assertVisible: 'Adults'
+
+# Test Seniors Content (if available)  
+- tapOn: 'Seniors'
+- assertVisible: 'Seniors'
+
+# Verify Islamic Content Categories
+- tapOn: 'All Ages'
+- scrollUntil:
+    visible: 'Quran Studies'
+    direction: DOWN
+- assertVisible: 'Quran Studies'
+- assertVisible: 'Hadith Sciences'
+- assertVisible: 'Islamic Jurisprudence'
+- assertVisible: 'Prophetic Biography'
+
+# Test Individual Category Access
+- tapOn: 'Quran Studies'
+- assertVisible: 'Quran'
+- assertVisible: 'CHILDREN'

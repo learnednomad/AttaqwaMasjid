@@ -1,0 +1,76 @@
+appId: ${APP_ID}
+env:
+  API_URL: 'http://localhost:3001/api'
+  WEB_URL: 'http://localhost:3000'
+tags: [education, sync, cross-platform, islamic]
+---
+- launchApp
+- runFlow: ../utils/onboarding-and-login.yaml
+
+# Test Mobile-Web Content Consistency
+- tapOn: 'Education'
+- assertVisible: 'Islamic Education'
+
+# Verify Same Islamic Content as Web
+- scrollUntil:
+    visible: 'Introduction to Quran'
+    direction: DOWN
+- assertVisible: 'Introduction to Quran'
+- assertVisible: '30 min read' # Same duration as web
+
+# Test Content Details Match Web
+- tapOn: 'Introduction to Quran'
+- assertVisible: 'By Education Admin' # Same author as web
+- assertVisible: 'Learn the basics of Quranic reading' # Same description
+
+# Test Arabic Text Consistency
+- scrollUntil:
+    visible: 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ'
+    direction: DOWN
+- assertVisible: 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ'
+- assertVisible: 'Bismillah ar-Rahman ar-Raheem'
+
+# Test Learning Progress Tracking
+- scrollUntil:
+    visible: 'Mark as Complete'
+    direction: DOWN
+- tapOn: 'Mark as Complete'
+- assertVisible: 'Progress updated' # Success message
+
+# Navigate Back and Verify Progress Saved
+- tapOn:
+    id: 'back-button'
+- assertVisible: 'Islamic Education'
+
+# Test Progress Indicator
+- scrollUntil:
+    visible: 'Introduction to Quran'
+    direction: DOWN
+- assertVisible: 'Completed' # Progress indicator
+
+# Test Different Islamic Subject
+- scrollUntil:
+    visible: 'Basic Arabic Letters'
+    direction: DOWN
+- tapOn: 'Basic Arabic Letters'
+- assertVisible: 'Arabic alphabet'
+
+# Test Interactive Content Type
+- assertVisible: 'INTERACTIVE'
+- scrollUntil:
+    visible: 'ا'
+    direction: DOWN
+- assertVisible: 'ا' # Arabic letter Alif
+- assertVisible: 'ب' # Arabic letter Ba
+- assertVisible: 'Like \'a\' in "father"'
+
+# Test Age-Appropriate Arabic Content
+- assertVisible: 'CHILDREN' # Age tier badge
+- assertVisible: 'BEGINNER' # Difficulty appropriate for children
+
+# Test Islamic Learning Completion Dua
+- scrollUntil:
+    visible: 'اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي'
+    direction: DOWN
+- assertVisible: 'اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي'
+- assertVisible: 'O Allah, benefit me with what You have taught me'

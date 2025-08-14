@@ -1,0 +1,64 @@
+appId: ${APP_ID}
+env:
+  API_URL: 'http://localhost:3001/api'
+tags: [education, quiz, islamic, assessment]
+---
+- launchApp
+- runFlow: ../utils/onboarding-and-login.yaml
+
+# Navigate to Islamic Education
+- tapOn: 'Education'
+- assertVisible: 'Islamic Education'
+
+# Access Five Pillars Content (has quiz)
+- scrollUntil:
+    visible: 'Five Pillars of Islam'
+    direction: DOWN
+- tapOn: 'Five Pillars of Islam'
+- assertVisible: 'Five Pillars of Islam'
+
+# Test Quiz Availability
+- scrollUntil:
+    visible: 'Quiz Available'
+    direction: DOWN
+- assertVisible: 'Quiz Available'
+
+# Start Quiz
+- tapOn: 'Quiz Available'
+- assertVisible: 'Quiz: Five Pillars of Islam'
+- assertVisible: 'Question 1 of'
+
+# Test Quiz Question Interaction
+- assertVisible: 'What is the first pillar of Islam?'
+- tapOn: 'Shahada (Declaration of Faith)'
+- assertVisible: 'Next Question'
+
+# Move to Next Question
+- tapOn: 'Next Question'
+- assertVisible: 'Question 2 of'
+- assertVisible: 'How many daily prayers are required?'
+- tapOn: 'Five'
+- assertVisible: 'Next Question'
+
+# Complete Final Question
+- tapOn: 'Next Question'
+- assertVisible: 'Question 3 of'
+- tapOn: 'Mecca'
+- assertVisible: 'Complete Quiz'
+
+# Submit Quiz and Check Results
+- tapOn: 'Complete Quiz'
+- assertVisible: 'Congratulations!'
+- assertVisible: '%' # Score percentage
+- assertVisible: 'May Allah increase you in knowledge'
+
+# Test Quiz Completion Actions
+- assertVisible: 'Back to Lesson'
+- tapOn: 'Back to Lesson'
+- assertVisible: 'Five Pillars of Islam'
+
+# Verify Completion Status
+- scrollUntil:
+    visible: 'Quiz Completed'
+    direction: DOWN
+- assertVisible: 'Quiz Completed'

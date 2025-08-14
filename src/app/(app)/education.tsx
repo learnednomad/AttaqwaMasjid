@@ -1,8 +1,14 @@
-import React, { useState } from 'react';
-import { View, ScrollView, Pressable } from 'react-native';
+import React, { useState, useMemo, useCallback } from 'react';
+import { View, ScrollView, Pressable, Dimensions, RefreshControl } from 'react-native';
 import { Text, FocusAwareStatusBar } from '@/components/ui';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { useEducationalContent } from '@/api/education/use-educational-content';
+import { ErrorBoundary, EducationErrorFallback } from '@/components/common/ErrorBoundary';
+import { IslamicDate, KnowledgeBadge, PrayerReminder } from '@/components/islamic/IslamicElements';
+import type { EducationalContent } from '@/types';
+
+const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 const EDUCATION_CATEGORIES = [
   {
@@ -101,9 +107,52 @@ const FEATURED_CONTENT = [
   },
 ];
 
-export default function EducationScreen() {
+const EducationScreenContent = React.memo(() => {
   const router = useRouter();
   const [selectedAgeTier, setSelectedAgeTier] = useState('all');
+  const [refreshing, setRefreshing] = useState(false);
+  
+  // Use real API data from working backend
+  const { data: educationData, isLoading, error, refetch } = useEducationalContent({
+    ageTier: selectedAgeTier !== 'all' ? selectedAgeTier : undefined,
+    limit: 20
+  });
+
+  // Use real content if available, fallback to featured content for demo
+  const displayContent = educationData?.content?.length ? educationData.content : FEATURED_CONTENT;
+  
+  // Responsive card width calculation
+  const cardWidth = useMemo(() => {
+    const padding = 48; // 24px on each side
+    const gap = 16; // gap between cards
+    const minCardWidth = 280; // minimum card width
+    const maxCardWidth = 320; // maximum card width
+    
+    // Calculate optimal width based on screen size
+    const availableWidth = SCREEN_WIDTH - padding;
+    const preferredWidth = Math.min(Math.max(availableWidth * 0.85, minCardWidth), maxCardWidth);
+    
+    return Math.floor(preferredWidth);
+  }, []);
+  
+  // Memoize filtered content to prevent unnecessary re-renders
+  const filteredContent = useMemo(() => {
+    return displayContent.filter(
+      (content) => selectedAgeTier === 'all' || content.ageTier === selectedAgeTier
+    );
+  }, [displayContent, selectedAgeTier]);
+
+  // Pull-to-refresh functionality
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    try {
+      await refetch();
+    } catch (err) {
+      console.error('Refresh failed:', err);
+    } finally {
+      setRefreshing(false);
+    }
+  }, [refetch]);
 
   const handleCategoryPress = (categoryId: string) => {
     router.push(`/education/category/${categoryId}?ageTier=${selectedAgeTier}`);
@@ -112,6 +161,10 @@ export default function EducationScreen() {
   const handleContentPress = (contentId: string) => {
     router.push(`/education/content/${contentId}`);
   };
+
+  const handleRetry = useCallback(() => {
+    refetch();
+  }, [refetch]);
 
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {
@@ -126,14 +179,18 @@ export default function EducationScreen() {
     }
   };
 
-  const getTypeIcon = (type: string) => {
-    switch (type) {
+  const getTypeIcon = (content: EducationalContent) => {
+    switch (content.type?.toLowerCase()) {
       case 'video':
         return 'play-circle-outline';
       case 'audio':
         return 'musical-notes-outline';
       case 'quiz':
         return 'help-circle-outline';
+      case 'interactive':
+        return 'game-controller-outline';
+      case 'lesson':
+      case 'reading':
       default:
         return 'document-text-outline';
     }
@@ -142,17 +199,79 @@ export default function EducationScreen() {
   return (
     <>
       <FocusAwareStatusBar />
-      <ScrollView className="flex-1 bg-white">
+      <ScrollView 
+        className="flex-1 bg-white"
+        refreshControl={
+          <RefreshControl 
+            refreshing={refreshing} 
+            onRefresh={onRefresh}
+            colors={['#238548']}
+            tintColor="#238548"
+          />
+        }
+      >
         {/* Header */}
         <View className="bg-primary-500 px-6 pb-8 pt-6">
-          <Text className="text-lg text-white/90">Islamic Education</Text>
+          <View className="flex-row items-center justify-between mb-2">
+            <Text className="text-lg text-white/90">Islamic Education</Text>
+            <IslamicDate 
+              gregorianDate={new Date()} 
+              showGregorian={false}
+              className="items-end"
+            />
+          </View>
           <Text className="mt-1 text-2xl font-bold text-white">
             Learn & Grow in Faith
           </Text>
           <Text className="mt-2 text-sm text-white/80">
             Access authentic Islamic knowledge at your own pace
           </Text>
+          
+          {/* Prayer Reminder */}
+          <PrayerReminder
+            nextPrayer="Maghrib"
+            timeUntil="2h 15m"
+            className="mt-4 bg-white/10 border border-white/20"
+          />
         </View>
+
+        {/* Loading State */}
+        {isLoading && (
+          <View className="mx-6 mb-6 p-4 bg-islamic-green-50 rounded-xl">
+            <Text className="text-center text-islamic-green-700">
+              Loading Islamic educational content...
+            </Text>
+          </View>
+        )}
+
+        {/* Error State */}
+        {error && (
+          <View className="mx-6 mb-6 p-4 bg-orange-50 rounded-xl">
+            <View className="flex-row items-center mb-2">
+              <Ionicons name="cloud-offline-outline" size={20} color="#EA580C" />
+              <Text className="ml-2 text-orange-700 font-medium">
+                Limited Access
+              </Text>
+            </View>
+            <Text className="text-center text-sm text-orange-700 mb-3">
+              {educationData?.content?.length 
+                ? `Showing ${educationData.content.length} cached lessons` 
+                : 'Using offline content - connect to view full library'
+              }
+            </Text>
+            <Pressable
+              onPress={handleRetry}
+              className="bg-orange-500 rounded-lg px-4 py-2"
+              accessibilityRole="button"
+              accessibilityLabel="Retry connection"
+              accessibilityHint="Try to reconnect and load fresh content"
+            >
+              <Text className="text-white text-center text-sm font-medium">
+                Try Again
+              </Text>
+            </Pressable>
+          </View>
+        )}
 
         {/* Age Tier Selector */}
         <View className="-mt-4 mx-6 mb-6 rounded-xl bg-white p-4 shadow-lg">
@@ -170,6 +289,10 @@ export default function EducationScreen() {
                       ? 'bg-primary-100'
                       : 'bg-neutral-100'
                   }`}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Filter by ${tier.title}`}
+                  accessibilityState={{ selected: selectedAgeTier === tier.id }}
+                  accessibilityHint="Filter educational content by age group"
                 >
                   <Ionicons
                     name={tier.icon as any}
@@ -198,29 +321,34 @@ export default function EducationScreen() {
           </Text>
           <ScrollView horizontal showsHorizontalScrollIndicator={false}>
             <View className="flex-row gap-4">
-              {FEATURED_CONTENT.filter(
-                (content) => selectedAgeTier === 'all' || content.ageTier === selectedAgeTier || content.ageTier === 'all'
-              ).map((content) => (
+              {filteredContent.map((content) => (
                 <Pressable
                   key={content.id}
                   onPress={() => handleContentPress(content.id)}
-                  className="w-72 rounded-xl bg-neutral-50 p-4"
+                  style={{ width: cardWidth }}
+                  className="rounded-xl bg-neutral-50 p-4"
+                  accessibilityRole="button"
+                  accessibilityLabel={`Open lesson: ${content.title}`}
+                  accessibilityHint="Tap to view the full lesson content"
                 >
                   <View className="mb-2 flex-row items-center justify-between">
                     <View className="flex-row items-center">
                       <Ionicons
-                        name={getTypeIcon(content.type)}
+                        name={getTypeIcon(content)}
                         size={20}
                         color="#238548"
                       />
                       <Text className="ml-1 text-xs font-medium text-primary-600">
-                        {content.type.toUpperCase()}
+                        {content.type?.toUpperCase()}
                       </Text>
                     </View>
-                    <View className={`rounded-full px-2 py-0.5 ${getDifficultyColor(content.difficulty)}`}>
-                      <Text className="text-xs font-medium">
-                        {content.difficulty}
-                      </Text>
+                    <View className="flex-row items-center gap-2">
+                      <KnowledgeBadge category={content.category as any} />
+                      <View className={`rounded-full px-2 py-0.5 ${getDifficultyColor(content.difficulty)}`}>
+                        <Text className="text-xs font-medium">
+                          {content.difficulty?.toLowerCase()}
+                        </Text>
+                      </View>
                     </View>
                   </View>
                   <Text className="mb-1 text-base font-semibold text-charcoal-900">
@@ -252,6 +380,9 @@ export default function EducationScreen() {
                 key={category.id}
                 onPress={() => handleCategoryPress(category.id)}
                 className="rounded-xl bg-white border border-neutral-200 p-4"
+                accessibilityRole="button"
+                accessibilityLabel={`Browse ${category.title} category`}
+                accessibilityHint={`View ${category.count} lessons about ${category.description}`}
               >
                 <View className="flex-row items-center">
                   <View className={`rounded-xl p-3 ${category.color}`}>
@@ -303,6 +434,9 @@ export default function EducationScreen() {
               <Pressable
                 onPress={() => router.push('/education/progress')}
                 className="rounded-lg bg-white px-4 py-2"
+                accessibilityRole="button"
+                accessibilityLabel="View your learning progress"
+                accessibilityHint="Navigate to your progress tracking page"
               >
                 <Text className="text-sm font-semibold text-primary-600">
                   View Progress
@@ -313,5 +447,29 @@ export default function EducationScreen() {
         </View>
       </ScrollView>
     </>
+  );
+});
+
+EducationScreenContent.displayName = 'EducationScreenContent';
+
+// Main component with error boundary
+export default function EducationScreen() {
+  const router = useRouter();
+
+  return (
+    <ErrorBoundary
+      fallback={
+        <EducationErrorFallback
+          onGoBack={() => router.back()}
+          onRetry={() => router.replace('/education')}
+        />
+      }
+      onError={(error, errorInfo) => {
+        console.error('Education screen error:', error, errorInfo);
+        // Here you could log to crash analytics service
+      }}
+    >
+      <EducationScreenContent />
+    </ErrorBoundary>
   );
 }

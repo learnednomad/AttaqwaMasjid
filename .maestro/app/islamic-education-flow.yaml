@@ -1,0 +1,55 @@
+appId: ${APP_ID}
+env:
+  API_URL: 'http://localhost:3001/api'
+tags: [education, islamic, content]
+---
+- launchApp
+- runFlow: ../utils/onboarding-and-login.yaml
+
+# Test Islamic Education Tab Navigation
+- assertVisible: 'Feed'
+- tapOn: 'Education'
+- assertVisible: 'Islamic Education'
+- assertVisible: 'Learn & Grow in Faith'
+
+# Test Age Tier Selector
+- assertVisible: 'Select Age Group'
+- tapOn: 'Children'
+- assertVisible: 'Children'
+
+# Test Featured Islamic Content Loading
+- assertVisible: 'Featured Lessons'
+- scrollUntil:
+    visible: 'Introduction to Quran'
+    direction: DOWN
+- assertVisible: 'Introduction to Quran'
+- assertVisible: 'LESSON'
+
+# Test Quran Content Access
+- tapOn: 'Introduction to Quran'
+- assertVisible: 'Introduction to Quran'
+- assertVisible: 'By Education Admin'
+
+# Test Arabic Text Rendering (Bismillah)
+- scrollUntil:
+    visible: 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ'
+    direction: DOWN
+- assertVisible: 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ'
+- assertVisible: 'Bismillah ar-Rahman ar-Raheem'
+
+# Test Content Navigation
+- scrollUntil:
+    visible: 'The Opening Chapter - Al-Fatiha'
+    direction: DOWN
+- assertVisible: 'The Opening Chapter - Al-Fatiha'
+
+# Test Quiz Availability
+- scrollUntil:
+    visible: 'Quiz Available'
+    direction: DOWN
+- assertVisible: 'Quiz Available'
+
+# Return to Education Hub
+- tapOn: 
+    id: 'back-button'
+- assertVisible: 'Islamic Education'

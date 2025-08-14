@@ -1,0 +1,71 @@
+appId: ${APP_ID}
+env:
+  API_URL: 'http://localhost:3001/api'
+tags: [education, api, connectivity, offline]
+---
+- launchApp
+- runFlow: ../utils/onboarding-and-login.yaml
+
+# Test Online API Integration
+- tapOn: 'Education'
+- assertVisible: 'Islamic Education'
+
+# Verify Real API Data Loading
+- assertVisible: 'Loading Islamic educational content...' # Loading state
+- wait: 2000
+- assertNotVisible: 'Loading Islamic educational content...'
+
+# Test Real Islamic Content from Backend
+- scrollUntil:
+    visible: 'Introduction to Quran'
+    direction: DOWN
+- assertVisible: 'Introduction to Quran'
+- assertVisible: 'LESSON'
+- assertVisible: '30 min read' # Real duration from backend
+
+# Test Backend Content Details
+- tapOn: 'Introduction to Quran'
+- assertVisible: 'By Education Admin' # Real author from backend
+- assertVisible: 'Learn the basics of Quranic reading' # Real description
+
+# Test Arabic Content from Backend
+- scrollUntil:
+    visible: 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ'
+    direction: DOWN
+- assertVisible: 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ'
+- assertVisible: 'In the name of Allah, the Most Gracious, the Most Merciful'
+
+# Test Pull-to-Refresh Functionality
+- scroll:
+    direction: UP
+    duration: 500
+- pullToRefresh
+- assertVisible: 'Introduction to Quran'
+
+# Navigate Back
+- tapOn:
+    id: 'back-button'
+- assertVisible: 'Islamic Education'
+
+# Test Multiple Islamic Subjects
+- scrollUntil:
+    visible: 'Prayer (Salah) Fundamentals'
+    direction: DOWN
+- assertVisible: 'Prayer (Salah) Fundamentals'
+- assertVisible: 'ALL_AGES'
+
+# Test Subject Filtering via Categories
+- scrollUntil:
+    visible: 'Quran Studies'
+    direction: UP
+- tapOn: 'Quran Studies'
+- assertVisible: 'Introduction to Quran'
+
+# Test Navigation Between Islamic Content
+- tapOn: 'Introduction to Quran'
+- assertVisible: 'The Holy Quran'
+- assertVisible: 'Learn basic Arabic pronunciation rules'
+
+# Test Offline Behavior (simulated)
+# Note: In real testing, you would disable network connection
+- assertVisible: 'Check your internet connection' # Would show if offline

@@ -21,7 +21,8 @@ const fallbackPrayerTimes = {
 };
 
 export default function PrayerTimesScreen() {
-  const { data: prayerTimesData, isLoading, refetch } = usePrayerTimes();
+  const queryResult = usePrayerTimes();
+  const { data: prayerTimesData, isLoading, refetch } = queryResult || {};
   const [refreshing, setRefreshing] = React.useState(false);
   const [currentTime, setCurrentTime] = React.useState(new Date());
   

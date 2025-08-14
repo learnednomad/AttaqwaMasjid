@@ -10,3 +10,19 @@ executionOrder:
     flowsOrder:
         - onboarding
         - login-with-validation
+        - islamic-education-flow
+        - age-tier-filtering
+        - arabic-text-validation
+        - prayer-times-integration
+        - islamic-quiz-flow
+        - api-integration-test
+        - complete-learning-journey
+        - cross-platform-sync
+
+# Islamic Education Test Configuration
+tags:
+  education: 'Islamic education system tests'
+  arabic: 'Arabic text rendering and cultural elements'
+  islamic: 'Islamic content and religious accuracy'
+  quiz: 'Interactive quiz and assessment system'
+  api: 'Backend API integration and connectivity'

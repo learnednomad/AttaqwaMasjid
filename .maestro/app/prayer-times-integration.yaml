@@ -1,0 +1,60 @@
+appId: ${APP_ID}
+env:
+  API_URL: 'http://localhost:3001/api'
+tags: [prayer-times, islamic, worship]
+---
+- launchApp
+- runFlow: ../utils/onboarding-and-login.yaml
+
+# Test Prayer Times Tab
+- tapOn: 'Prayer Times'
+- assertVisible: 'Prayer Times'
+- assertVisible: 'Today\'s Prayer Schedule'
+
+# Test Five Daily Prayers Display
+- assertVisible: 'Fajr'
+- assertVisible: 'Dhuhr' 
+- assertVisible: 'Asr'
+- assertVisible: 'Maghrib'
+- assertVisible: 'Isha'
+
+# Test Prayer Times Format
+- assertVisible: 'الفجر' # Arabic prayer names
+- assertVisible: 'الظهر'
+- assertVisible: 'العصر'
+- assertVisible: 'المغرب'
+- assertVisible: 'العشاء'
+
+# Test Current Prayer Highlighting
+- assertVisible: 'Current Prayer'
+- assertVisible: 'Next Prayer'
+
+# Test Qibla Direction
+- scrollUntil:
+    visible: 'Qibla Direction'
+    direction: DOWN
+- assertVisible: 'Qibla Direction'
+- assertVisible: '°' # Degree symbol for direction
+
+# Test Prayer Time Calculations
+- assertVisible: 'Time until next prayer'
+- assertVisible: 'mins' # Time remaining display
+
+# Test Weekly Prayer Schedule
+- scrollUntil:
+    visible: 'This Week\'s Schedule'
+    direction: DOWN
+- assertVisible: 'This Week\'s Schedule'
+
+# Test Prayer Method Information
+- scrollUntil:
+    visible: 'Calculation Method'
+    direction: DOWN
+- assertVisible: 'Calculation Method'
+- assertVisible: 'Islamic Society of North America'
+
+# Test Location Information
+- scrollUntil:
+    visible: 'Location'
+    direction: DOWN
+- assertVisible: 'Masjid At-Taqwa'

@@ -1,0 +1,79 @@
+appId: ${APP_ID}
+env:
+  API_URL: 'http://localhost:3001/api'
+tags: [arabic, islamic, cultural, text-rendering]
+---
+- launchApp
+- runFlow: ../utils/onboarding-and-login.yaml
+
+# Navigate to Islamic Education
+- tapOn: 'Education'
+- assertVisible: 'Islamic Education'
+- assertVisible: 'Learn & Grow in Faith'
+
+# Test Arabic Content in Education Hub
+- assertVisible: 'Access authentic Islamic knowledge'
+
+# Access Quran Content with Arabic Text
+- scrollUntil:
+    visible: 'Introduction to Quran'
+    direction: DOWN
+- tapOn: 'Introduction to Quran'
+
+# Verify Bismillah Rendering
+- scrollUntil:
+    visible: 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ'
+    direction: DOWN
+- assertVisible: 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ'
+
+# Test Transliteration Support
+- assertVisible: 'Bismillah ar-Rahman ar-Raheem'
+
+# Test English Translation
+- assertVisible: 'In the name of Allah, the Most Gracious, the Most Merciful'
+
+# Test Arabic Content in Lesson Body
+- scrollUntil:
+    visible: 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ'
+    direction: DOWN
+- assertVisible: 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ'
+- assertVisible: 'Al-hamdu lillahi rabbil alameen'
+
+# Test Learning Dua at End
+- scrollUntil:
+    visible: 'اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي'
+    direction: DOWN
+- assertVisible: 'اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي'
+- assertVisible: 'O Allah, benefit me with what You have taught me'
+
+# Test Islamic Design Elements
+- assertVisible: 'Sunan Ibn Majah' # Reference validation
+- scrollUntil:
+    visible: 'Tags'
+    direction: DOWN
+- assertVisible: '#basics'
+- assertVisible: '#al-fatiha'
+
+# Navigate Back
+- tapOn:
+    id: 'back-button'
+- assertVisible: 'Islamic Education'
+
+# Test Arabic Language Content
+- scrollUntil:
+    visible: 'Basic Arabic Letters'
+    direction: DOWN
+- tapOn: 'Basic Arabic Letters'
+- assertVisible: 'Arabic is the language of the Quran'
+
+# Test Arabic Alphabet Content
+- scrollUntil:
+    visible: 'ا'
+    direction: DOWN
+- assertVisible: 'ا'
+- assertVisible: 'ب'
+- assertVisible: 'ت'
+- assertVisible: 'Like \'a\' in "father"'
+
+# Test Right-to-Left Text Support
+- assertVisible: 'Arabic is written from right to left'
