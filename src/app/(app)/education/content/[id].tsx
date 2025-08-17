@@ -39,13 +39,15 @@ Fasting during the month of Ramadan from dawn to sunset.
 
 ## 5. Hajj (Pilgrimage)
 The pilgrimage to Mecca that every Muslim should perform at least once if able.`,
-    type: 'lesson',
-    category: 'aqidah',
+    type: 'article',
+    category: 'aqeedah',
     difficulty: 'beginner',
     duration: 15,
     ageTier: 'youth',
     author: 'Imam Abdullah',
     tags: ['pillars', 'fundamentals', 'faith'],
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
     quiz: {
       id: 'quiz-1',
       questions: [
@@ -108,7 +110,7 @@ export default function ContentScreen() {
     isLoading,
     error,
     refetch,
-  } = useEducationalContentById({ id: id! });
+  } = useEducationalContentById({ variables: { id: id! } });
 
   // All useCallback hooks
   const onRefresh = useCallback(async () => {
@@ -330,7 +332,7 @@ export default function ContentScreen() {
                 By {finalContent.author || 'Education Admin'}
               </Text>
               <Text className="text-sm text-charcoal-500">
-                {finalContent.estimatedDuration || finalContent.duration} min
+                {finalContent.duration} min
                 read
               </Text>
             </View>

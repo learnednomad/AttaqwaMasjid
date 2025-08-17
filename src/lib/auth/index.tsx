@@ -7,27 +7,36 @@ import { getToken, removeToken, setToken } from './utils';
 interface AuthState {
   token: TokenType | null;
   status: 'idle' | 'signOut' | 'signIn';
+  user: TokenType['user'] | null;
   signIn: (data: TokenType) => void;
   signOut: () => void;
   hydrate: () => void;
+  hasEducationAccess: () => boolean;
 }
 
 const _useAuth = create<AuthState>((set, get) => ({
   status: 'idle',
   token: null,
+  user: null,
   signIn: (token) => {
     setToken(token);
-    set({ status: 'signIn', token });
+    set({ status: 'signIn', token, user: token.user });
   },
   signOut: () => {
     removeToken();
-    set({ status: 'signOut', token: null });
+    set({ status: 'signOut', token: null, user: null });
+  },
+  hasEducationAccess: () => {
+    const state = get();
+    if (!state.user || state.status !== 'signIn') return false;
+    const educationRoles = ['student', 'teacher', 'instructor', 'admin'];
+    return educationRoles.includes(state.user.role);
   },
   hydrate: () => {
     try {
       const userToken = getToken();
       if (userToken !== null) {
-        get().signIn(userToken);
+        set({ status: 'signIn', token: userToken, user: userToken.user });
       } else {
         get().signOut();
       }

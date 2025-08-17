@@ -5,6 +5,12 @@ const TOKEN = 'token';
 export type TokenType = {
   access: string;
   refresh: string;
+  user?: {
+    id: string;
+    email: string;
+    name: string;
+    role: 'admin' | 'moderator' | 'user' | 'student' | 'teacher' | 'instructor';
+  };
 };
 
 export const getToken = () => getItem<TokenType>(TOKEN);

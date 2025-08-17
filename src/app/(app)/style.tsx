@@ -1,7 +1,7 @@
 import * as React from 'react';
 
-import { Buttons } from '@/components/buttons';
-import { Colors } from '@/components/colors';
+import { Buttons } from '@/components/dev/buttons';
+import { Colors } from '@/components/dev/colors';
 import { Inputs } from '@/components/inputs';
 import { Typography } from '@/components/typography';
 import { FocusAwareStatusBar, SafeAreaView, ScrollView } from '@/components/ui';

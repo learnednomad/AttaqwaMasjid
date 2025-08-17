@@ -1,8 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Link, Redirect, SplashScreen, Tabs } from 'expo-router';
+import { Redirect, SplashScreen, Tabs } from 'expo-router';
 import React, { useCallback, useEffect } from 'react';
 
-import { Pressable, Text } from '@/components/ui';
 import {
   Home as HomeIcon,
   Settings as SettingsIcon,
@@ -26,9 +25,7 @@ export default function TabLayout() {
   if (isFirstTime) {
     return <Redirect href="/onboarding" />;
   }
-  if (status === 'signOut') {
-    return <Redirect href="/auth/login" />;
-  }
+  // Remove automatic redirect to login - allow guest access
   return (
     <Tabs
       screenOptions={{
@@ -61,7 +58,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="announcements"
         options={{
-          title: 'News',
+          title: 'Announcements',
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="megaphone-outline" size={size} color={color} />
           ),
@@ -71,34 +68,9 @@ export default function TabLayout() {
       />
 
       <Tabs.Screen
-        name="events"
-        options={{
-          title: 'Events',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="calendar-outline" size={size} color={color} />
-          ),
-          headerTitle: 'Events',
-          tabBarButtonTestID: 'events-tab',
-        }}
-      />
-
-      <Tabs.Screen
-        name="education"
-        options={{
-          title: 'Learn',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="book-outline" size={size} color={color} />
-          ),
-          headerTitle: 'Islamic Education',
-          headerShown: false,
-          tabBarButtonTestID: 'education-tab',
-        }}
-      />
-
-      <Tabs.Screen
         name="donations"
         options={{
-          title: 'Donate',
+          title: 'Donations',
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="heart-outline" size={size} color={color} />
           ),
@@ -119,6 +91,18 @@ export default function TabLayout() {
 
       {/* Hide screens from tabs */}
       <Tabs.Screen
+        name="events"
+        options={{
+          href: null,
+        }}
+      />
+      <Tabs.Screen
+        name="education"
+        options={{
+          href: null,
+        }}
+      />
+      <Tabs.Screen
         name="style"
         options={{
           href: null,
@@ -127,13 +111,3 @@ export default function TabLayout() {
     </Tabs>
   );
 }
-
-const CreateNewPostLink = () => {
-  return (
-    <Link href="/feed/add-post" asChild>
-      <Pressable>
-        <Text className="px-3 text-primary-300">Create</Text>
-      </Pressable>
-    </Link>
-  );
-};

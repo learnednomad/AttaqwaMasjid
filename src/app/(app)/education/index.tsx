@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { Redirect, useRouter } from 'expo-router';
 import React, { useCallback, useMemo, useState } from 'react';
 import {
   Dimensions,
@@ -8,6 +8,8 @@ import {
   ScrollView,
   View,
 } from 'react-native';
+
+import { useAuth } from '@/lib';
 
 import { useEducationalContent } from '@/api/education/use-educational-content';
 import {
@@ -88,41 +90,57 @@ const AGE_TIERS = [
   { id: 'adults', title: 'Adults (18+)', icon: 'person-circle-outline' },
 ];
 
-const FEATURED_CONTENT = [
+const FEATURED_CONTENT: EducationalContent[] = [
   {
     id: '1',
     title: 'Daily Dua Collection',
     description: 'Essential supplications for daily life',
+    content: 'Essential supplications and duas for daily worship and remembrance.',
     type: 'article',
     category: 'general',
     difficulty: 'beginner',
     duration: 10,
     ageTier: 'all',
+    author: 'Islamic Education Team',
+    tags: ['dua', 'worship', 'daily'],
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
   },
   {
     id: '2',
     title: 'Understanding Wudu',
     description: 'Step-by-step guide to ablution',
+    content: 'Comprehensive guide to performing wudu (ablution) correctly.',
     type: 'video',
     category: 'fiqh',
     difficulty: 'beginner',
     duration: 15,
     ageTier: 'all',
+    author: 'Islamic Education Team',
+    tags: ['wudu', 'purification', 'fiqh'],
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
   },
   {
     id: '3',
     title: 'Stories of the Companions',
     description: 'Inspiring stories for young Muslims',
+    content: 'Inspiring stories about the Companions of Prophet Muhammad (PBUH).',
     type: 'article',
     category: 'seerah',
     difficulty: 'beginner',
     duration: 8,
     ageTier: 'children',
+    author: 'Islamic Education Team',
+    tags: ['companions', 'seerah', 'stories'],
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
   },
 ];
 
 const EducationScreenContent = React.memo(() => {
   const router = useRouter();
+  const hasEducationAccess = useAuth.use.hasEducationAccess()();
   const [selectedAgeTier, setSelectedAgeTier] = useState('all');
   const [refreshing, setRefreshing] = useState(false);
 
@@ -133,9 +151,16 @@ const EducationScreenContent = React.memo(() => {
     error,
     refetch,
   } = useEducationalContent({
-    ageTier: selectedAgeTier !== 'all' ? selectedAgeTier : undefined,
-    limit: 20,
+    variables: {
+      ageTier: selectedAgeTier !== 'all' ? selectedAgeTier : undefined,
+      limit: 20,
+    },
   });
+
+  // Redirect to education login if not authenticated
+  if (!hasEducationAccess) {
+    return <Redirect href="/auth/education-login" />;
+  }
 
   // Use real content if available, fallback to featured content for demo
   const displayContent = educationData?.content?.length
@@ -145,7 +170,6 @@ const EducationScreenContent = React.memo(() => {
   // Responsive card width calculation
   const cardWidth = useMemo(() => {
     const padding = 48; // 24px on each side
-    const gap = 16; // gap between cards
     const minCardWidth = 280; // minimum card width
     const maxCardWidth = 320; // maximum card width
 
@@ -179,17 +203,17 @@ const EducationScreenContent = React.memo(() => {
     }
   }, [refetch]);
 
-  const handleCategoryPress = (categoryId: string) => {
-    router.push(`/education/category/${categoryId}?ageTier=${selectedAgeTier}`);
-  };
-
-  const handleContentPress = (contentId: string) => {
-    router.push(`/education/content/${contentId}`);
-  };
-
   const handleRetry = useCallback(() => {
     refetch();
   }, [refetch]);
+
+  const handleCategoryPress = useCallback((categoryId: string) => {
+    router.push(`/education/category/${categoryId}?ageTier=${selectedAgeTier}`);
+  }, [router, selectedAgeTier]);
+
+  const handleContentPress = useCallback((contentId: string) => {
+    router.push(`/education/content/${contentId}`);
+  }, [router]);
 
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {

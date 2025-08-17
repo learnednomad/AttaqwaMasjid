@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { Image, ProgressBar, Text } from '@/components/ui';
+import type { ProgressBarRef } from '@/components/ui';
 import type { DonationCampaign } from '@/types';
 
 interface DonationCampaignCardProps {
@@ -13,8 +14,13 @@ export function DonationCampaignCard({
   campaign,
   onPress,
 }: DonationCampaignCardProps) {
+  const progressRef = useRef<ProgressBarRef>(null);
   const progressPercentage =
     (campaign.currentAmount / campaign.targetAmount) * 100;
+
+  useEffect(() => {
+    progressRef.current?.setProgress(progressPercentage);
+  }, [progressPercentage]);
   const remainingAmount = campaign.targetAmount - campaign.currentAmount;
   const daysLeft = Math.ceil(
     (new Date(campaign.endDate).getTime() - new Date().getTime()) /
@@ -84,7 +90,7 @@ export function DonationCampaignCard({
 
           {/* Progress Bar */}
           <View className="mb-2">
-            <ProgressBar value={progressPercentage} className="h-2" />
+            <ProgressBar ref={progressRef} className="h-2" />
           </View>
 
           {/* Amount Details */}

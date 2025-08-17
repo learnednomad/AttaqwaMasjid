@@ -3,7 +3,7 @@ export interface User {
   id: string;
   email: string;
   name: string;
-  role: 'admin' | 'moderator' | 'user';
+  role: 'admin' | 'moderator' | 'user' | 'student' | 'teacher' | 'instructor';
   phoneNumber?: string;
   createdAt: string;
   updatedAt: string;

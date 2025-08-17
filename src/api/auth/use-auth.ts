@@ -8,6 +8,7 @@ import { client } from '../common/client';
 interface LoginParams {
   email: string;
   password: string;
+  role?: 'admin' | 'moderator' | 'user' | 'student' | 'teacher' | 'instructor';
 }
 
 interface RegisterParams {
@@ -79,7 +80,17 @@ export const useLogin = () => {
   return useMutation({
     mutationFn: login,
     onSuccess: (data) => {
-      setAuthToken(data.token);
+      // Include user data in the token
+      const tokenWithUser = {
+        ...data.token,
+        user: {
+          id: data.user.id,
+          email: data.user.email,
+          name: data.user.name,
+          role: data.user.role,
+        },
+      };
+      setAuthToken(tokenWithUser);
     },
   });
 };
@@ -88,7 +99,17 @@ export const useRegister = () => {
   return useMutation({
     mutationFn: register,
     onSuccess: (data) => {
-      setAuthToken(data.token);
+      // Include user data in the token
+      const tokenWithUser = {
+        ...data.token,
+        user: {
+          id: data.user.id,
+          email: data.user.email,
+          name: data.user.name,
+          role: data.user.role,
+        },
+      };
+      setAuthToken(tokenWithUser);
     },
   });
 };

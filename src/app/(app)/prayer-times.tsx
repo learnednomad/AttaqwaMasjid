@@ -7,9 +7,9 @@ import {
 } from 'react-native';
 
 import { usePrayerTimes } from '@/api/prayer-times/use-prayer-times';
+import { IslamicErrorBoundary } from '@/components/islamic/IslamicErrorBoundary';
 import { PrayerTimeCard } from '@/components/prayer-times/prayer-time-card';
 import { FocusAwareStatusBar, Text } from '@/components/ui';
-import { IslamicErrorBoundary } from '@/components/islamic/IslamicErrorBoundary';
 import { PRAYER_TIMES } from '@/data/masjid-data';
 
 // Fallback data with real Masjid At-Taqwa times
@@ -49,9 +49,11 @@ export default function PrayerTimesScreen() {
   const [currentTime, setCurrentTime] = React.useState(new Date());
 
   const prayerTimes = prayerTimesData || fallbackPrayerTimes;
-  
+
   // Get additional context from enhanced hook
-  const { isOffline, isUsingFallback } = queryResult || { isOffline: false, isUsingFallback: false };
+  const { isUsingFallback } = queryResult || {
+    isUsingFallback: false,
+  };
 
   // Update current time every minute
   React.useEffect(() => {
@@ -100,7 +102,7 @@ export default function PrayerTimesScreen() {
           {/* Header with Date */}
           <View className="bg-primary-500 px-6 pb-8 pt-6">
             <Text className="text-lg font-medium text-white/90">
-              Today's Prayer Times
+              Today&apos;s Prayer Times
             </Text>
             <Text className="mt-1 text-2xl font-bold text-white">
               {new Date().toLocaleDateString('en-US', {
@@ -113,11 +115,11 @@ export default function PrayerTimesScreen() {
             <Text className="mt-1 text-base text-white/80">
               {prayerTimes.hijriDate}
             </Text>
-            
+
             {/* Network Status Indicator */}
             {isUsingFallback && (
-              <View className="mt-3 bg-orange-100 px-3 py-2 rounded-lg">
-                <Text className="text-orange-800 text-sm text-center">
+              <View className="mt-3 rounded-lg bg-orange-100 px-3 py-2">
+                <Text className="text-center text-sm text-orange-800">
                   Using offline prayer times - verify with local mosque
                 </Text>
               </View>

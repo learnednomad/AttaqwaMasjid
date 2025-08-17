@@ -118,7 +118,7 @@ export default function LoginScreen() {
 
               <View className="mt-4 flex-row justify-center">
                 <Text className="text-charcoal-600">
-                  Don't have an account?{' '}
+                  Don&apos;t have an account?{' '}
                 </Text>
                 <Text
                   className="font-semibold text-primary-600"
@@ -128,12 +128,14 @@ export default function LoginScreen() {
                 </Text>
               </View>
 
+              {/* TODO: Implement forgot password screen
               <Text
                 className="mt-4 text-center text-primary-600"
                 onPress={() => router.push('/auth/forgot-password')}
               >
                 Forgot Password?
               </Text>
+              */}
             </View>
           </View>
         </ScrollView>

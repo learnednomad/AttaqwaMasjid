@@ -149,7 +149,7 @@ export function PrayerTimeCard({
               {prayer.time}
             </Text>
           </View>
-          <View className="mt-1 flex-row space-x-4">
+          <View className="mt-1 flex-row justify-between">
             <View className="flex-row items-center">
               <Text
                 className={`text-xs ${
@@ -163,7 +163,7 @@ export function PrayerTimeCard({
                   isActive ? 'text-white' : 'text-charcoal-800'
                 }`}
               >
-                {prayer.adhan}
+                {prayer.adhan + '  '}
               </Text>
             </View>
             <View className="flex-row items-center">

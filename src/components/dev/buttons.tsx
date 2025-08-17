@@ -2,7 +2,7 @@ import React from 'react';
 
 import { Button, View } from '@/components/ui';
 
-import { Title } from './title';
+import { Title } from '../title';
 
 export const Buttons = () => {
   return (
