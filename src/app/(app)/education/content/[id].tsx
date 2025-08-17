@@ -96,11 +96,11 @@ export default function ContentScreen() {
 
   // All useState hooks
   const [isBookmarked, setIsBookmarked] = useState(false);
-  const [showQuiz, setShowQuiz] = useState(false);
-  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [selectedAnswers, setSelectedAnswers] = useState<number[]>([]);
-  const [quizCompleted, setQuizCompleted] = useState(false);
-  const [quizScore, setQuizScore] = useState(0);
+  const [_showQuiz, _setShowQuiz] = useState(false);
+  const [_currentQuestionIndex, _setCurrentQuestionIndex] = useState(0);
+  const [_selectedAnswers, _setSelectedAnswers] = useState<number[]>([]);
+  const [_quizCompleted, _setQuizCompleted] = useState(false);
+  const [_quizScore, _setQuizScore] = useState(0);
   const [readingProgress, setReadingProgress] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
 
@@ -139,39 +139,39 @@ export default function ContentScreen() {
     );
   };
 
-  const handleStartQuiz = () => {
+  const _handleStartQuiz = () => {
     if (finalContent?.quiz) {
-      setShowQuiz(true);
-      setCurrentQuestionIndex(0);
-      setSelectedAnswers([]);
-      setQuizCompleted(false);
-      setQuizScore(0);
+      _setShowQuiz(true);
+      _setCurrentQuestionIndex(0);
+      _setSelectedAnswers([]);
+      _setQuizCompleted(false);
+      _setQuizScore(0);
     }
   };
 
-  const handleQuizAnswer = (answerIndex: number) => {
-    const newAnswers = [...selectedAnswers];
-    newAnswers[currentQuestionIndex] = answerIndex;
-    setSelectedAnswers(newAnswers);
+  const _handleQuizAnswer = (_answerIndex: number) => {
+    const newAnswers = [..._selectedAnswers];
+    newAnswers[_currentQuestionIndex] = _answerIndex;
+    _setSelectedAnswers(newAnswers);
   };
 
-  const handleNextQuestion = () => {
+  const _handleNextQuestion = () => {
     if (
       finalContent?.quiz &&
-      currentQuestionIndex < finalContent.quiz.questions.length - 1
+      _currentQuestionIndex < finalContent.quiz.questions.length - 1
     ) {
-      setCurrentQuestionIndex(currentQuestionIndex + 1);
+      _setCurrentQuestionIndex(_currentQuestionIndex + 1);
     } else {
-      completeQuiz();
+      _completeQuiz();
     }
   };
 
-  const completeQuiz = () => {
+  const _completeQuiz = () => {
     if (!finalContent?.quiz) return;
 
     let correctAnswers = 0;
     finalContent.quiz.questions.forEach((question, index) => {
-      if (selectedAnswers[index] === question.correctAnswer) {
+      if (_selectedAnswers[index] === question.correctAnswer) {
         correctAnswers++;
       }
     });
@@ -179,8 +179,8 @@ export default function ContentScreen() {
     const score = Math.round(
       (correctAnswers / finalContent.quiz.questions.length) * 100
     );
-    setQuizScore(score);
-    setQuizCompleted(true);
+    _setQuizScore(score);
+    _setQuizCompleted(true);
   };
 
   const handleScrollProgress = (event: any) => {
@@ -190,8 +190,8 @@ export default function ContentScreen() {
     setReadingProgress(Math.min(100, Math.max(0, progress)));
   };
 
-  const getDifficultyColor = (difficulty: string) => {
-    switch (difficulty) {
+  const _getDifficultyColor = (_difficulty: string) => {
+    switch (_difficulty) {
       case 'beginner':
         return 'bg-green-100 text-green-700';
       case 'intermediate':
@@ -203,8 +203,8 @@ export default function ContentScreen() {
     }
   };
 
-  const getTypeIcon = (type: string) => {
-    switch (type) {
+  const _getTypeIcon = (_type: string) => {
+    switch (_type) {
       case 'video':
         return 'play-circle-outline';
       case 'audio':
@@ -361,7 +361,7 @@ export default function ContentScreen() {
                   </View>
                 </View>
                 <Pressable
-                  onPress={handleStartQuiz}
+                  onPress={_handleStartQuiz}
                   className="mt-4 rounded-lg bg-secondary-500 px-6 py-3"
                   accessibilityRole="button"
                 >

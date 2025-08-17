@@ -49,7 +49,7 @@ const getTimeUntilPrayer = (prayerTime: string): string | null => {
     } else {
       return 'Now';
     }
-  } catch (_error) {
+  } catch {
     return null;
   }
 };
