@@ -1,0 +1,18 @@
+{
+  "status": "commited",
+  "type": "frontend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:3000",
+  "loginUser": "texminer8@gmail.com",
+  "loginPassword": "Pass1word",
+  "executionArgs": {
+    "projectName": "AttaqwaMasjid",
+    "projectPath": "/Users/saninabil/WebstormProjects/attaqwa-masjid/mobile/AttaqwaMasjid",
+    "testIds": [],
+    "additionalInstruction": "Focus on validating the navigation cleanup, prayer times functionality, role-based access, and component interactions. Ensure the education routes are properly hidden and that the 5-tab navigation works correctly. Test both authentication flows and offline functionality.",
+    "envs": {
+      "API_KEY": "sk-user-o65oTxdGieuDZYGaEosaWFVLTFi5BPKX-TeYIbZdA89awKKa5RSXWoDsVYBIyOtoDI5VquXwmvZGJ_KsWGkwje-Da6rEtd6dUexlfMBFTjmfgPAXHukvDitb0WqJ8XCVBC4"
+    }
+  },
+  "proxy": "http://7d53023b-dbe7-4f32-90b4-f556e80ffcfa:katub8w6SdTVA8aMh6evDjVeW8anN4u1@tun.testsprite.com:8080"
+}

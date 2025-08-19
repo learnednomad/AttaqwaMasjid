@@ -7,7 +7,13 @@
       "Bash(npm run typecheck:*)",
       "Bash(npm run type-check:*)",
       "Bash(npx expo run:ios:*)",
-      "Bash(npm run lint)"
+      "Bash(npm run lint)",
+      "mcp__testsprite__testsprite_generate_code_summary",
+      "Bash(mkdir:*)",
+      "mcp__testsprite__testsprite_generate_prd",
+      "mcp__testsprite__testsprite_generate_frontend_test_plan",
+      "mcp__testsprite__testsprite_generate_code_and_execute",
+      "Bash(node:*)"
     ],
     "deny": [],
     "ask": [],

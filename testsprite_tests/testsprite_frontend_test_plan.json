@@ -1,0 +1,657 @@
+[
+  {
+    "id": "TC001",
+    "title": "User Registration with Valid Inputs and Email Verification",
+    "description": "Verify that a new user can register using valid email, password, and age-tier selection and successfully verify email.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the registration screen"
+      },
+      {
+        "type": "action",
+        "description": "Input valid email, password, and select appropriate age tier"
+      },
+      {
+        "type": "action",
+        "description": "Submit the registration form"
+      },
+      {
+        "type": "assertion",
+        "description": "Check that registration succeeds and email verification is prompted"
+      },
+      {
+        "type": "action",
+        "description": "Complete email verification through link or code"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user account is activated and user can proceed to login"
+      }
+    ]
+  },
+  {
+    "id": "TC002",
+    "title": "User Registration with Invalid Inputs",
+    "description": "Verify error handling during registration with invalid email formats, weak password, missing fields, or invalid age tier selection.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the registration screen"
+      },
+      {
+        "type": "action",
+        "description": "Input invalid email format"
+      },
+      {
+        "type": "action",
+        "description": "Submit the registration form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an appropriate email format validation error is displayed"
+      },
+      {
+        "type": "action",
+        "description": "Input valid email but weak password"
+      },
+      {
+        "type": "action",
+        "description": "Submit the registration form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify password strength error message is displayed"
+      },
+      {
+        "type": "action",
+        "description": "Leave required fields like age tier empty"
+      },
+      {
+        "type": "action",
+        "description": "Submit the registration form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify required field error message is displayed"
+      }
+    ]
+  },
+  {
+    "id": "TC003",
+    "title": "Login with Correct Credentials and Role-Based Navigation Access",
+    "description": "Verify that users with valid credentials can login successfully and access correct navigation tabs based on their role.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the login screen"
+      },
+      {
+        "type": "action",
+        "description": "Input valid email and password"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify login is successful and JWT token is received"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify navigation tabs displayed correspond to the authenticated user's role"
+      }
+    ]
+  },
+  {
+    "id": "TC004",
+    "title": "Login with Invalid Credentials",
+    "description": "Verify login failure with incorrect email and/or password and appropriate error messaging.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the login screen"
+      },
+      {
+        "type": "action",
+        "description": "Input incorrect email and/or password"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify login fails and error message is shown"
+      }
+    ]
+  },
+  {
+    "id": "TC005",
+    "title": "JWT Authentication Token Expiry and Auto Refresh",
+    "description": "Verify that JWT tokens expire as expected, users are logged out automatically, and refresh tokens function correctly.",
+    "category": "security",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login successfully and receive JWT and refresh token"
+      },
+      {
+        "type": "action",
+        "description": "Simulate token expiry"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify user is either logged out or refresh token is used automatically to renew session"
+      },
+      {
+        "type": "action",
+        "description": "Simulate expired or invalid refresh token"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify user is logged out and prompted to login again"
+      }
+    ]
+  },
+  {
+    "id": "TC006",
+    "title": "Prayer Times Display with Accurate Real-Time Calculation",
+    "description": "Verify the prayer times shown are accurate within 1 minute of authoritative sources and update in real-time.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the Prayer Times tab after login"
+      },
+      {
+        "type": "assertion",
+        "description": "Check displayed prayer times match authoritative calculation (variance <1 minute)"
+      },
+      {
+        "type": "assertion",
+        "description": "Check Qibla direction compass is displayed and pointing correctly"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify Hijri calendar integration is visible and correct"
+      }
+    ]
+  },
+  {
+    "id": "TC007",
+    "title": "Prayer Times Offline Availability and Fallback",
+    "description": "Verify that prayer times and Qibla compass remain available with cached data during offline mode and appropriate messages displayed.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Load prayer times online to cache data"
+      },
+      {
+        "type": "action",
+        "description": "Go offline (disable network)"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to Prayer Times tab"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify cached prayer times and Qibla direction are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify user is informed about offline status with fallback message"
+      }
+    ]
+  },
+  {
+    "id": "TC008",
+    "title": "Educational Content Filtering by Age-Tier and Subject",
+    "description": "Verify students can access educational content filtered by their age tier and subject category correctly.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as a Student and navigate to Education tab"
+      },
+      {
+        "type": "action",
+        "description": "Select an age tier filter"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify content list is updated to only show items for selected age tier"
+      },
+      {
+        "type": "action",
+        "description": "Select a subject category filter"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify content list updates to match filters"
+      }
+    ]
+  },
+  {
+    "id": "TC009",
+    "title": "Educational Quizzes Engagement and Progress Tracking",
+    "description": "Verify students can engage with quizzes, submit answers, view scores, and have progress tracked and persisted.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to a quiz in the Education section"
+      },
+      {
+        "type": "action",
+        "description": "Complete all quiz questions with valid answers"
+      },
+      {
+        "type": "action",
+        "description": "Submit the quiz"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify score is calculated and displayed correctly"
+      },
+      {
+        "type": "action",
+        "description": "Refresh or relogin"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify progress including quiz completion and scores is retained"
+      }
+    ]
+  },
+  {
+    "id": "TC010",
+    "title": "Community Announcements Filtering and RSVP Functionality",
+    "description": "Verify users can filter community announcements and events by urgency and type and RSVP to events successfully.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to Announcements tab"
+      },
+      {
+        "type": "action",
+        "description": "Apply filters for announcement type and urgency"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify displayed announcements update according to filters"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to Events section and select an event"
+      },
+      {
+        "type": "action",
+        "description": "Click RSVP to confirm attendance"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify RSVP status updates correctly and confirmation is shown"
+      }
+    ]
+  },
+  {
+    "id": "TC011",
+    "title": "Donation Campaigns with Zakat Calculation Integration",
+    "description": "Verify donation campaigns display Zakat calculations correctly and allow secure donation submissions.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to Donations tab"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify Zakat calculation tool is available and calculates expected amount"
+      },
+      {
+        "type": "action",
+        "description": "Select a donation campaign"
+      },
+      {
+        "type": "action",
+        "description": "Enter valid donation amount and submit"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify successful donation confirmation and updates in campaign totals"
+      }
+    ]
+  },
+  {
+    "id": "TC012",
+    "title": "Role-Based Access Control Enforcement Across Navigation and Features",
+    "description": "Verify users only see and can access navigation tabs and features authorized for their roles (Admin, Moderator, User, Student, Teacher).",
+    "category": "security",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as Admin"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify all tabs including admin dashboards are accessible"
+      },
+      {
+        "type": "action",
+        "description": "Logout and login as Moderator"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify restricted admin tabs are not visible, but moderator tabs are"
+      },
+      {
+        "type": "action",
+        "description": "Login as Student"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify access limited to education, prayer times, announcements, and settings but no management features"
+      }
+    ]
+  },
+  {
+    "id": "TC013",
+    "title": "Multi-Language Support and RTL Rendering for Arabic",
+    "description": "Verify users can switch between English and Arabic languages and the interface renders correctly including right-to-left layout for Arabic.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login and navigate to Settings tab"
+      },
+      {
+        "type": "action",
+        "description": "Switch language preference to Arabic"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify UI changes to Arabic text and right-to-left layout"
+      },
+      {
+        "type": "action",
+        "description": "Switch back to English"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify UI renders left-to-right with English text"
+      }
+    ]
+  },
+  {
+    "id": "TC014",
+    "title": "Theme Preference Setting and Persistence",
+    "description": "Verify users can change UI theme (e.g., light/dark) and the theme preference is applied immediately and persisted across sessions.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to Settings tab"
+      },
+      {
+        "type": "action",
+        "description": "Change theme preference"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the UI theme updates instantly"
+      },
+      {
+        "type": "action",
+        "description": "Logout and login again"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify selected theme preference is retained and applied"
+      }
+    ]
+  },
+  {
+    "id": "TC015",
+    "title": "Network API Error Handling and Offline Mode for Critical Features",
+    "description": "Verify that network interruptions result in user-friendly error messages and offline fallback where applicable for prayer times, education content, and announcements.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Disable network connectivity"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to Prayer Times, Education, and Announcements tabs"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify cached data is shown where available"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify appropriate offline or network error messages are displayed if no cache"
+      }
+    ]
+  },
+  {
+    "id": "TC016",
+    "title": "Accessibility Compliance: Keyboard Navigation and Screen Reader Support",
+    "description": "Verify all screens and interactive elements are accessible via keyboard and screen readers following WCAG 2.1 AA standards.",
+    "category": "ui",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate through app screens using keyboard only"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify all interactive elements are reachable and usable via keyboard"
+      },
+      {
+        "type": "action",
+        "description": "Activate screen reader and navigate various UI components"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify ARIA labels and announcements correctly describe UI elements"
+      }
+    ]
+  },
+  {
+    "id": "TC017",
+    "title": "Performance Benchmark under 3G Network Conditions",
+    "description": "Verify API response times are under 200ms and page load times are under 3 seconds on simulated 3G network speed.",
+    "category": "performance",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Simulate 3G network conditions"
+      },
+      {
+        "type": "action",
+        "description": "Load key pages including login, prayer times, education, and announcements"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify each page loads within 3 seconds and API calls respond within 200ms"
+      }
+    ]
+  },
+  {
+    "id": "TC018",
+    "title": "Security: Input Sanitization to Prevent XSS and SQL Injection",
+    "description": "Verify that inputs in forms (login, registration, announcements, donations) sanitize data and do not allow injection attacks.",
+    "category": "security",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Attempt to submit scripts or SQL commands in input fields"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify inputs are sanitized and injection attempts are rejected or neutralized"
+      }
+    ]
+  },
+  {
+    "id": "TC019",
+    "title": "Role-Based Administrative Management of Users and Content",
+    "description": "Verify that admins can manage users, announcements, content, and system settings through protected dashboards and unauthorized roles cannot access these features.",
+    "category": "security",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as Admin and navigate to management dashboards"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify ability to view, create, edit, and delete users, announcements, and educational content"
+      },
+      {
+        "type": "action",
+        "description": "Logout and login as User"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify management dashboards and admin-only features are inaccessible"
+      }
+    ]
+  },
+  {
+    "id": "TC020",
+    "title": "JWT Authentication Error Handling and Logout",
+    "description": "Verify that expired, invalid, or revoked JWT tokens cause automatic logout and redirect user to login with appropriate messages.",
+    "category": "security",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login and obtain valid JWT token"
+      },
+      {
+        "type": "action",
+        "description": "Manually invalidate or expire token"
+      },
+      {
+        "type": "action",
+        "description": "Attempt to navigate app"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify user is logged out automatically and redirected to login with a session expiration notice"
+      }
+    ]
+  },
+  {
+    "id": "TC021",
+    "title": "Bookmark Educational Content and Verify Persistence",
+    "description": "Verify that users can bookmark educational content items and bookmarks persist after logout/login.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to an educational content item"
+      },
+      {
+        "type": "action",
+        "description": "Click to bookmark the content"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify content item is marked as bookmarked"
+      },
+      {
+        "type": "action",
+        "description": "Logout and login again"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify bookmarked content is retained and visible in bookmarks"
+      }
+    ]
+  },
+  {
+    "id": "TC022",
+    "title": "UI Consistency with Islamic-Themed Design System",
+    "description": "Verify UI components adhere to Islamic color schemes, typography, and cultural design elements consistently across pages.",
+    "category": "ui",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Browse through multiple pages (Prayer Times, Education, Announcements, Donations, Settings)"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify colors, fonts, spacing, and cultural icons match Islamic design system specifications"
+      }
+    ]
+  },
+  {
+    "id": "TC023",
+    "title": "Comprehensive Integration Test: Full User Journey from Registration to Donation",
+    "description": "Verify a new user can register, verify email, login, access multiple features including education, announcements, prayer times, and successfully complete a donation flow.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Register new user with valid info and verify email"
+      },
+      {
+        "type": "action",
+        "description": "Login with new user account"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to Education tab, filter content, take a quiz, and complete it"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to Announcements and RSVP to an event"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to Prayer Times, check timings and Qibla direction"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to Donations, calculate Zakat and make a donation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify all flows succeed without errors and progress is tracked"
+      }
+    ]
+  }
+]

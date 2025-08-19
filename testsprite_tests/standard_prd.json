@@ -1,0 +1,243 @@
+{
+  "meta": {
+    "project": "Masjid At-Taqwa Digital Ecosystem",
+    "date": "2025-08-17",
+    "prepared_by": "Product Team"
+  },
+  "product_overview": "Masjid At-Taqwa Digital Ecosystem is a comprehensive, culturally-sensitive digital platform designed to serve Islamic communities by integrating tools for worship, education, community engagement, and administration, powered by modern web and mobile technologies.",
+  "core_goals": [
+    "Provide accurate, real-time Islamic prayer times with offline capabilities and Hijri calendar integration.",
+    "Deliver age-tiered Islamic educational content with engaging quizzes and progress tracking.",
+    "Facilitate community announcements, events, and communications with role-based access controls.",
+    "Enable secure, role-based authentication and user management tailored to community and administrative needs.",
+    "Offer a seamless user experience aligned with Islamic design principles and accessibility standards."
+  ],
+  "key_features": [
+    "JWT-based authentication with role-based access control (Admin, Moderator, User, Student, Teacher).",
+    "Clean 5-tab navigation system with role-based visibility and access.",
+    "Real-time prayer times with Qibla direction compass and optional notifications.",
+    "Age-appropriate Islamic education with structured content, quizzes, bookmarks, and progress tracking.",
+    "Community announcements and event management with filtering, urgency levels, and RSVP functionality.",
+    "Donation campaigns with Zakat calculations integrated.",
+    "Comprehensive settings including themes and language preferences with multi-language support (Arabic and English).",
+    "Islamic-themed UI component library and design system focusing on cultural authenticity and accessibility.",
+    "Network and API management supporting caching, offline usage, and error handling.",
+    "Robust testing infrastructure utilizing Jest and React Native Testing Library."
+  ],
+  "user_flow_summary": [
+    "User registration with email, password, and age-tier selection followed by email verification.",
+    "User logs in and accesses role-appropriate navigation tabs including prayer times, education, announcements, donations, and settings.",
+    "Users view real-time prayer times, Qibla direction, and Islamic calendar; receive optional prayer notifications.",
+    "Students access structured educational content filtered by age and subject; engage in quizzes with progress tracking.",
+    "Community members view announcements and events, RSVP for events, and receive notifications.",
+    "Administrators manage users, content, announcements, and system settings through protected dashboards.",
+    "Users customize preferences including theme and language with immediate effect and continuity across sessions."
+  ],
+  "validation_criteria": [
+    "Secure JWT authentication implementation with automatic logout and refresh tokens.",
+    "Accurate prayer time calculations validated against authoritative Islamic sources with <1-minute variance.",
+    "Education content filtering by age tiers and subjects verified with progress and quiz scoring accuracy.",
+    "Role-based access control enforced on navigation and content access.",
+    "Robust error handling and fallback mechanisms for offline prayer times and content.",
+    "Multi-language support (Arabic and English) with correct RTL rendering for Arabic content.",
+    "Accessibility compliance with WCAG 2.1 AA standards including keyboard navigation and screen reader support.",
+    "Performance benchmarks met: API response times under 200ms, page load times under 3 seconds on 3G.",
+    "Comprehensive testing coverage (minimum 80%) with unit, integration, and user acceptance tests.",
+    "Secure data handling with encrypted storage, TLS communication, and sanitized inputs to prevent XSS and SQL injection."
+  ],
+  "code_summary": {
+    "tech_stack": [
+      "TypeScript",
+      "React Native 0.79.4",
+      "Expo ~53.0.12",
+      "Expo Router",
+      "React Query",
+      "Zustand",
+      "NativeWind",
+      "TailwindCSS",
+      "React Hook Form",
+      "Zod",
+      "i18next",
+      "Jest",
+      "React Native Testing Library"
+    ],
+    "features": [
+      {
+        "name": "Authentication System",
+        "description": "JWT-based authentication with role-based access control (Admin, Moderator, User)",
+        "files": [
+          "src/api/auth/use-auth.ts",
+          "src/lib/auth/index.tsx",
+          "src/lib/auth/utils.tsx",
+          "src/app/auth/login.tsx",
+          "src/app/auth/register.tsx",
+          "src/app/auth/education-login.tsx"
+        ]
+      },
+      {
+        "name": "Tab Navigation",
+        "description": "Clean 5-tab navigation system with role-based visibility",
+        "files": [
+          "src/app/(app)/_layout.tsx",
+          "src/app/(app)/index.tsx",
+          "src/app/(app)/prayer-times.tsx",
+          "src/app/(app)/announcements.tsx",
+          "src/app/(app)/donations.tsx",
+          "src/app/(app)/settings.tsx"
+        ]
+      },
+      {
+        "name": "Prayer Times System",
+        "description": "Real-time Islamic prayer times with offline fallback and Hijri calendar",
+        "files": [
+          "src/api/prayer-times/use-prayer-times.ts",
+          "src/components/prayer-times/prayer-time-card.tsx",
+          "src/data/masjid-data.ts",
+          "src/app/(app)/prayer-times.tsx"
+        ]
+      },
+      {
+        "name": "Islamic Education Portal",
+        "description": "Age-tier educational content with quizzes and progress tracking",
+        "files": [
+          "src/api/education/use-educational-content.ts",
+          "src/api/education/use-bookmarks.ts",
+          "src/api/education/use-user-progress.ts",
+          "src/app/(app)/education/_layout.tsx",
+          "src/app/(app)/education/index.tsx",
+          "src/app/(app)/education/content/[id].tsx",
+          "src/app/(app)/education/category/[id].tsx",
+          "src/app/(app)/education/progress.tsx"
+        ]
+      },
+      {
+        "name": "Announcements & Events",
+        "description": "Masjid announcements and events with filtering and urgency levels",
+        "files": [
+          "src/api/announcements/use-announcements.ts",
+          "src/api/events/use-events.ts",
+          "src/components/announcements/announcement-card.tsx",
+          "src/components/events/event-card.tsx",
+          "src/app/(app)/announcements.tsx",
+          "src/app/(app)/events.tsx"
+        ]
+      },
+      {
+        "name": "Donations System",
+        "description": "Islamic donation campaigns with Zakat calculations",
+        "files": [
+          "src/api/donations/use-donations.ts",
+          "src/components/donations/donation-campaign-card.tsx",
+          "src/app/(app)/donations.tsx"
+        ]
+      },
+      {
+        "name": "Settings & Preferences",
+        "description": "Comprehensive settings with role-based sections and theme management",
+        "files": [
+          "src/app/(app)/settings.tsx",
+          "src/components/settings/item.tsx",
+          "src/components/settings/items-container.tsx",
+          "src/components/settings/theme-item.tsx",
+          "src/components/settings/language-item.tsx"
+        ]
+      },
+      {
+        "name": "UI Component Library",
+        "description": "Islamic-themed UI components with accessibility support",
+        "files": [
+          "src/components/ui/button.tsx",
+          "src/components/ui/text.tsx",
+          "src/components/ui/input.tsx",
+          "src/components/ui/select.tsx",
+          "src/components/ui/checkbox.tsx",
+          "src/components/ui/modal.tsx",
+          "src/components/ui/islamic-loading.tsx",
+          "src/components/ui/focus-aware-status-bar.tsx",
+          "src/components/ui/progress-bar.tsx"
+        ]
+      },
+      {
+        "name": "Islamic Design System",
+        "description": "Islamic colors, typography, and cultural elements",
+        "files": [
+          "src/components/islamic/islamic-elements.tsx",
+          "src/components/islamic/IslamicErrorBoundary.tsx",
+          "src/components/ui/colors.ts",
+          "src/lib/providers/islamic-context-provider.tsx"
+        ]
+      },
+      {
+        "name": "Network & API Management",
+        "description": "HTTP client with error handling, caching, and offline support",
+        "files": [
+          "src/api/common/network-client.tsx",
+          "src/api/common/client.tsx",
+          "src/api/common/api-provider.tsx",
+          "src/api/common/utils.tsx",
+          "src/lib/hooks/use-network-status.ts"
+        ]
+      },
+      {
+        "name": "Internationalization",
+        "description": "Multi-language support with Arabic and English",
+        "files": [
+          "src/lib/i18n/index.tsx",
+          "src/lib/i18n/utils.tsx",
+          "src/lib/i18n/resources.ts",
+          "src/translations/en.json",
+          "src/translations/ar.json"
+        ]
+      },
+      {
+        "name": "Error Handling",
+        "description": "Islamic-themed error boundaries and error messages",
+        "files": [
+          "src/components/common/ErrorBoundary.tsx",
+          "src/components/islamic/IslamicErrorBoundary.tsx",
+          "src/lib/islamic-error-messages.ts"
+        ]
+      },
+      {
+        "name": "State Management",
+        "description": "Zustand stores for authentication and app state",
+        "files": [
+          "src/lib/storage.tsx",
+          "src/lib/hooks/use-selected-theme.tsx",
+          "src/lib/hooks/use-is-first-time.tsx"
+        ]
+      },
+      {
+        "name": "Testing Infrastructure",
+        "description": "Jest and React Native Testing Library setup with test utilities",
+        "files": [
+          "src/lib/test-utils.tsx",
+          "src/components/ui/button.test.tsx",
+          "src/components/ui/checkbox.test.tsx",
+          "src/components/ui/input.test.tsx",
+          "src/components/ui/select.test.tsx",
+          "src/components/login-form.test.tsx"
+        ]
+      },
+      {
+        "name": "Icons System",
+        "description": "SVG icons for navigation and UI elements",
+        "files": [
+          "src/components/ui/icons/index.tsx",
+          "src/components/ui/icons/home.tsx",
+          "src/components/ui/icons/settings.tsx",
+          "src/components/ui/icons/feed.tsx",
+          "src/components/ui/icons/arrow-right.tsx",
+          "src/components/ui/icons/caret-down.tsx",
+          "src/components/ui/icons/github.tsx",
+          "src/components/ui/icons/language.tsx",
+          "src/components/ui/icons/rate.tsx",
+          "src/components/ui/icons/share.tsx",
+          "src/components/ui/icons/style.tsx",
+          "src/components/ui/icons/support.tsx",
+          "src/components/ui/icons/website.tsx"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,284 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Markdown Preview</title>
+      <style>
+        body {
+          font-family: sans-serif;
+          padding: 40px;
+          line-height: 1.6;
+          background: #fdfdfd;
+          color: #333;
+        }
+        pre {
+          background: #f4f4f4;
+          padding: 10px;
+          border-radius: 5px;
+          overflow-x: auto;
+        }
+        code {
+          font-family: monospace;
+          background: #eee;
+          padding: 2px 4px;
+        }
+        table {
+          border-collapse: collapse;
+          width: 100%;
+          margin-top: 20px;
+        }
+        th, td {
+          border: 1px solid #ccc;
+          padding: 8px 12px;
+          text-align: left;
+        }
+        th {
+          background-color: #f2f2f2;
+          font-weight: bold;
+        }
+      </style>
+    </head>
+    <body>
+      <h1>TestSprite AI Testing Report (MCP) - Critical Build Issues Detected</h1>
+<hr>
+<h2>1️⃣ Document Metadata</h2>
+<ul>
+<li><strong>Project Name:</strong> AttaqwaMasjid Mobile App</li>
+<li><strong>Version:</strong> 0.0.1</li>
+<li><strong>Date:</strong> 2025-08-17</li>
+<li><strong>Prepared by:</strong> TestSprite AI Team</li>
+</ul>
+<hr>
+<h2>🚨 CRITICAL FINDINGS: Build Failure Analysis</h2>
+<p><strong>Root Cause</strong>: Education content routes are causing fatal build errors preventing all functionality testing.</p>
+<p><strong>Error Pattern</strong>: Duplicate 'Button' imports detected in education content pages causing TypeScript/build failures.</p>
+<p><strong>Impact</strong>: Complete application failure - no features can be tested or used.</p>
+<hr>
+<h2>2️⃣ Requirement Validation Summary</h2>
+<h3>Requirement: User Registration and Authentication</h3>
+<ul>
+<li><strong>Description:</strong> JWT-based user registration with email verification and role-based access control.</li>
+</ul>
+<h4>Test 1</h4>
+<ul>
+<li><strong>Test ID:</strong> TC001</li>
+<li><strong>Test Name:</strong> User Registration with Valid Inputs and Email Verification</li>
+<li><strong>Test Code:</strong> <a href="./TC001_User_Registration_with_Valid_Inputs_and_Email_Verification.py">TC001_User_Registration_with_Valid_Inputs_and_Email_Verification.py</a></li>
+<li><strong>Test Error:</strong> Build error preventing access to registration screen - duplicate 'Button' component imports in education content pages</li>
+<li><strong>Test Visualization and Result:</strong> <a href="https://www.testsprite.com/dashboard/mcp/tests/a4843831-eebf-4d0b-bd4c-afeb86c19041/b8c06280-c86d-4f3a-9173-15829a2b5a59">View Test Results</a></li>
+<li><strong>Status:</strong> ❌ Failed</li>
+<li><strong>Severity:</strong> HIGH</li>
+<li><strong>Analysis / Findings:</strong> Critical build error prevents any user registration testing. Education content component has duplicate Button imports causing complete build failure.</li>
+</ul>
+<hr>
+<h4>Test 2</h4>
+<ul>
+<li><strong>Test ID:</strong> TC002</li>
+<li><strong>Test Name:</strong> User Registration with Invalid Inputs</li>
+<li><strong>Test Code:</strong> <a href="./TC002_User_Registration_with_Invalid_Inputs.py">TC002_User_Registration_with_Invalid_Inputs.py</a></li>
+<li><strong>Test Error:</strong> Registration page inaccessible due to same critical build error</li>
+<li><strong>Test Visualization and Result:</strong> <a href="https://www.testsprite.com/dashboard/mcp/tests/a4843831-eebf-4d0b-bd4c-afeb86c19041/445ee42e-5a93-4ee7-9656-69d2161a0d53">View Test Results</a></li>
+<li><strong>Status:</strong> ❌ Failed</li>
+<li><strong>Severity:</strong> HIGH</li>
+<li><strong>Analysis / Findings:</strong> Cannot test input validation due to build failure. Form is completely inaccessible.</li>
+</ul>
+<hr>
+<h3>Requirement: Authentication and Role-Based Navigation</h3>
+<ul>
+<li><strong>Description:</strong> Login functionality with role-based tab visibility and navigation access control.</li>
+</ul>
+<h4>Test 3</h4>
+<ul>
+<li><strong>Test ID:</strong> TC003</li>
+<li><strong>Test Name:</strong> Login with Correct Credentials and Role-Based Navigation Access</li>
+<li><strong>Test Code:</strong> <a href="./TC003_Login_with_Correct_Credentials_and_Role_Based_Navigation_Access.py">TC003_Login_with_Correct_Credentials_and_Role_Based_Navigation_Access.py</a></li>
+<li><strong>Test Error:</strong> Build error preventing access to login screens and navigation features</li>
+<li><strong>Test Visualization and Result:</strong> <a href="https://www.testsprite.com/dashboard/mcp/tests/a4843831-eebf-4d0b-bd4c-afeb86c19041/be3635a0-663a-4f80-bcc5-22704ff06834">View Test Results</a></li>
+<li><strong>Status:</strong> ❌ Failed</li>
+<li><strong>Severity:</strong> HIGH</li>
+<li><strong>Analysis / Findings:</strong> Role-based navigation cannot be tested due to complete build failure blocking login screens.</li>
+</ul>
+<hr>
+<h4>Test 4</h4>
+<ul>
+<li><strong>Test ID:</strong> TC004</li>
+<li><strong>Test Name:</strong> Login with Invalid Credentials</li>
+<li><strong>Test Code:</strong> <a href="./TC004_Login_with_Invalid_Credentials.py">TC004_Login_with_Invalid_Credentials.py</a></li>
+<li><strong>Test Error:</strong> Login screen inaccessible due to critical build error</li>
+<li><strong>Test Visualization and Result:</strong> <a href="https://www.testsprite.com/dashboard/mcp/tests/a4843831-eebf-4d0b-bd4c-afeb86c19041/539861b2-25e6-429c-8e39-c6ecce13e312">View Test Results</a></li>
+<li><strong>Status:</strong> ❌ Failed</li>
+<li><strong>Severity:</strong> HIGH</li>
+<li><strong>Analysis / Findings:</strong> Cannot verify error message handling for invalid credentials due to build failure.</li>
+</ul>
+<hr>
+<h3>Requirement: JWT Token Management</h3>
+<ul>
+<li><strong>Description:</strong> Automatic token expiry handling and refresh token functionality.</li>
+</ul>
+<h4>Test 5</h4>
+<ul>
+<li><strong>Test ID:</strong> TC005</li>
+<li><strong>Test Name:</strong> JWT Authentication Token Expiry and Auto Refresh</li>
+<li><strong>Test Code:</strong> <a href="./TC005_JWT_Authentication_Token_Expiry_and_Auto_Refresh.py">TC005_JWT_Authentication_Token_Expiry_and_Auto_Refresh.py</a></li>
+<li><strong>Test Error:</strong> Home page broken due to build error preventing token testing</li>
+<li><strong>Test Visualization and Result:</strong> <a href="https://www.testsprite.com/dashboard/mcp/tests/a4843831-eebf-4d0b-bd4c-afeb86c19041/5d266728-7db5-4994-a607-d0a65e66e946">View Test Results</a></li>
+<li><strong>Status:</strong> ❌ Failed</li>
+<li><strong>Severity:</strong> HIGH</li>
+<li><strong>Analysis / Findings:</strong> JWT functionality completely untestable due to build failure affecting all authentication workflows.</li>
+</ul>
+<hr>
+<h3>Requirement: Islamic Prayer Times System</h3>
+<ul>
+<li><strong>Description:</strong> Real-time prayer times calculation with offline fallback and Hijri calendar integration.</li>
+</ul>
+<h4>Test 6</h4>
+<ul>
+<li><strong>Test ID:</strong> TC006</li>
+<li><strong>Test Name:</strong> Prayer Times Display with Accurate Real-Time Calculation</li>
+<li><strong>Test Code:</strong> <a href="./TC006_Prayer_Times_Display_with_Accurate_Real_Time_Calculation.py">TC006_Prayer_Times_Display_with_Accurate_Real_Time_Calculation.py</a></li>
+<li><strong>Test Error:</strong> Prayer Times tab build failure due to duplicate 'Button' imports</li>
+<li><strong>Test Visualization and Result:</strong> <a href="https://www.testsprite.com/dashboard/mcp/tests/a4843831-eebf-4d0b-bd4c-afeb86c19041/e65f799d-c76c-4572-b035-96700ec8b08c">View Test Results</a></li>
+<li><strong>Status:</strong> ❌ Failed</li>
+<li><strong>Severity:</strong> HIGH</li>
+<li><strong>Analysis / Findings:</strong> Core Islamic functionality (prayer times) is completely inaccessible due to build errors. 404 errors also indicate routing issues.</li>
+</ul>
+<hr>
+<h4>Test 7</h4>
+<ul>
+<li><strong>Test ID:</strong> TC007</li>
+<li><strong>Test Name:</strong> Prayer Times Offline Availability and Fallback</li>
+<li><strong>Test Code:</strong> <a href="./TC007_Prayer_Times_Offline_Availability_and_Fallback.py">TC007_Prayer_Times_Offline_Availability_and_Fallback.py</a></li>
+<li><strong>Test Error:</strong> Prayer Times page build failure preventing offline mode testing</li>
+<li><strong>Test Visualization and Result:</strong> <a href="https://www.testsprite.com/dashboard/mcp/tests/a4843831-eebf-4d0b-bd4c-afeb86c19041/6ec915ed-66e0-4a0f-a6ba-76a03f48c31c">View Test Results</a></li>
+<li><strong>Status:</strong> ❌ Failed</li>
+<li><strong>Severity:</strong> HIGH</li>
+<li><strong>Analysis / Findings:</strong> Offline functionality testing impossible due to build failure. Critical feature for Islamic app users.</li>
+</ul>
+<hr>
+<h2>3️⃣ Coverage &amp; Matching Metrics</h2>
+<ul>
+<li><strong>0% of product requirements successfully tested</strong></li>
+<li><strong>0% of tests passed</strong></li>
+<li><strong>Critical Build Issues:</strong> 100% of test failures due to duplicate Button imports in education content</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Total Tests</th>
+<th>✅ Passed</th>
+<th>⚠️ Partial</th>
+<th>❌ Failed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User Registration</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Authentication &amp; Navigation</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>JWT Token Management</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Prayer Times System</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>TOTAL</strong></td>
+<td><strong>7</strong></td>
+<td><strong>0</strong></td>
+<td><strong>0</strong></td>
+<td><strong>7</strong></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>🚨 IMMEDIATE ACTION REQUIRED</h2>
+<h3>Critical Issues to Fix IMMEDIATELY:</h3>
+<ol>
+<li>
+<p><strong>Duplicate Button Imports in Education Content</strong></p>
+<ul>
+<li>Location: <code>./packages/web/src/app/education/content/[id]/page.tsx:9:10</code></li>
+<li>Issue: Multiple imports of Button component causing TypeScript errors</li>
+<li>Impact: Complete build failure blocking all functionality</li>
+</ul>
+</li>
+<li>
+<p><strong>Education Route Configuration</strong></p>
+<ul>
+<li>Per Karen's assessment: Education routes claimed to be &quot;hidden&quot; but are fully implemented</li>
+<li>Routes should be completely removed, not just hidden from tabs</li>
+<li>This contradicts the navigation cleanup objectives</li>
+</ul>
+</li>
+<li>
+<p><strong>API Connectivity Issues</strong></p>
+<ul>
+<li>401 Unauthorized errors on <code>/api/auth/me</code></li>
+<li>Backend appears to be unreachable or misconfigured</li>
+<li>Prayer times routes returning 404 errors</li>
+</ul>
+</li>
+<li>
+<p><strong>Project Structure Confusion</strong></p>
+<ul>
+<li>TestSprite detected web app structure (<code>/packages/web/</code>)</li>
+<li>We're working on React Native mobile app</li>
+<li>Indicates possible monorepo or mixed project structure</li>
+</ul>
+</li>
+</ol>
+<h3>Recommended Fix Sequence:</h3>
+<ol>
+<li><strong>IMMEDIATELY</strong>: Remove education content routes entirely (don't just hide)</li>
+<li><strong>IMMEDIATELY</strong>: Fix duplicate Button imports causing build failure</li>
+<li><strong>HIGH PRIORITY</strong>: Verify API endpoint configuration and connectivity</li>
+<li><strong>HIGH PRIORITY</strong>: Confirm project structure and testing targets</li>
+<li><strong>MEDIUM PRIORITY</strong>: Re-run tests after build fixes are complete</li>
+</ol>
+<hr>
+<h2>🔍 Reality Check Summary</h2>
+<p><strong>What Karen Found vs TestSprite Results:</strong></p>
+<ul>
+<li>Karen: &quot;Education system present despite claims it's hidden&quot;</li>
+<li>TestSprite: Education content causing complete build failure</li>
+<li><strong>Conclusion</strong>: Education integration is incomplete AND broken, causing system-wide failures</li>
+</ul>
+<p><strong>Actual Mobile App Status:</strong></p>
+<ul>
+<li><strong>BROKEN</strong> - Build failures prevent any functionality</li>
+<li><strong>0% Tested</strong> - No features can be verified due to critical errors</li>
+<li><strong>High Risk</strong> - Core Islamic features (prayer times) completely inaccessible</li>
+</ul>
+<p><strong>Next Steps:</strong></p>
+<ol>
+<li>Fix education import conflicts IMMEDIATELY</li>
+<li>Remove education routes completely (as originally intended)</li>
+<li>Test build success with clean 5-tab navigation</li>
+<li>Re-run comprehensive testing suite</li>
+<li>Verify API connectivity and backend integration</li>
+</ol>
+
+    </body>
+    </html>
+  
